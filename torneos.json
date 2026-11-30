@@ -91,7 +91,7 @@
       "No-Gi",
       "Kids"
     ],
-    "enlace": "https://smoothcomp.com/es/event/35795"
+    "enlace": "https://smoothcomp.com/es/events/upcoming?search=Aranha+Interclub&countries=ES"
   },
   {
     "id": "torneo-madrid-autumn-2026",
@@ -397,6 +397,19 @@
       "No-Gi"
     ],
     "enlace": "https://smoothcomp.com/es/event/35755"
+  },
+  {
+    "id": "sc-auto-36893",
+    "nombre": "JUDO NADAL 2026",
+    "fecha": "2026-12-19",
+    "ciudad": "Castellón de la Plana",
+    "recinto": "Castellón de la Plana (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/36893"
   },
   {
     "id": "sc-auto-34104",
