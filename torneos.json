@@ -118,7 +118,7 @@
       "No-Gi",
       "Kids"
     ],
-    "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34441"
+    "enlace": "https://spainbjjtour.smoothcomp.com/es/events/upcoming"
   },
   {
     "id": "sc-grand-slam-baiona-2026",
@@ -131,7 +131,7 @@
       "Gi",
       "No-Gi"
     ],
-    "enlace": "https://smoothcomp.com/es/event/34473"
+    "enlace": "https://dbjj.smoothcomp.com/es/event/34473"
   },
   {
     "id": "sc-bcn-challenge-winter-2026",
@@ -436,6 +436,32 @@
       "No-Gi"
     ],
     "enlace": "https://smoothcomp.com/es/event/35839"
+  },
+  {
+    "id": "sc-auto-37065",
+    "nombre": "CIRCUITO CANARIO DE BJJ 2026\\/27 - 4ª Etapa",
+    "fecha": "2027-02-06",
+    "ciudad": "Las Palmas de Gran Canaria",
+    "recinto": "Las Palmas de Gran Canaria (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://circuitocanariobjj.smoothcomp.com/es/event/37065"
+  },
+  {
+    "id": "sc-auto-37013",
+    "nombre": "INTERNATIONAL IIEXPO EUROPEAN | OSO DURO",
+    "fecha": "2027-02-07",
+    "ciudad": "Zamudio Bizkaia",
+    "recinto": "Zamudio Bizkaia (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37013"
   },
   {
     "id": "sc-auto-36018",
