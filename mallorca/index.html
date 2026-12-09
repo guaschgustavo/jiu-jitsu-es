@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academias de Jiu-Jitsu Brasileño (BJJ) en Mallorca | Mapa y Clases</title>
+  <meta name="description" content="Directorio oficial de academias de BJJ y Grappling en Palma de Mallorca e Islas Baleares. Mapa interactivo, horarios y clases de prueba.">
+  <link rel="canonical" href="https://jiu-jitsu.es/mallorca/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Academias de Jiu-Jitsu Brasileño en Mallorca", "url": "https://jiu-jitsu.es/mallorca/", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJJ Palma Mallorca", "url": "https://bjjpalma.com"}, {"@type": "ListItem", "position": 2, "name": "Daniel Ladero Academy BJJ", "url": "https://www.google.com/maps/search/?api=1&query=Daniel+Ladero+Academy+BJJ+Las+Palmas+de+Gran+Canaria+Espa%C3%B1a"}, {"@type": "ListItem", "position": 3, "name": "Mallorca BJJ / Checkmat", "url": "https://www.instagram.com/mallorcabjj/"}, {"@type": "ListItem", "position": 4, "name": "Gracie Barra Palma de Mallorca", "url": "https://www.instagram.com/gbpalma/"}, {"@type": "ListItem", "position": 5, "name": "Ibiza Jiu Jitsu / Gracie Barra Ibiza", "url": "https://www.instagram.com/ibizajiujitsu/"}, {"@type": "ListItem", "position": 6, "name": "Menorca BJJ Academy", "url": "https://www.instagram.com/menorcabjj/"}, {"@type": "ListItem", "position": 7, "name": "Taz Jinámar Gran Canaria", "url": "https://www.instagram.com/tazjinamar/"}]}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Inter', sans-serif;" class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-50 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="/" class="flex flex-col items-center leading-none group">
+        <span style="font-family: 'Oswald', sans-serif;" class="text-3xl font-bold tracking-tight text-white">JIU-JITSU<span class="text-sky-500">.ES</span></span>
+        <span class="text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase mt-1">COMUNIDAD ONLINE</span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold text-slate-300">
+        <a href="/" class="hover:text-amber-400 transition">Directorio España</a>
+        <a href="/#torneos" class="hover:text-amber-400 transition">Torneos</a>
+        <a href="/#calculadora" class="hover:text-amber-400 transition">Pesos IBJJF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 flex-1 w-full">
+    <nav class="text-xs text-slate-400 mb-4">
+      <a href="/" class="hover:text-amber-400">Inicio</a> / <span class="text-slate-200">Academias BJJ en Mallorca</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-black text-white mb-3">
+      Academias de Jiu-Jitsu Brasileño (BJJ) en <span class="text-amber-400">Mallorca</span>
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base max-w-3xl mb-8">
+      Encuentra dónde entrenar Gi, No-Gi y Grappling en Mallorca y su área metropolitana. Actualmente listamos <strong class="text-white">7 academias verificadas</strong> con ubicación exacta y contacto directo.
+    </p>
+
+    <section class="mb-10">
+      <div id="mapa-ciudad" class="w-full h-80 sm:h-96 rounded-2xl border border-slate-800 z-10"></div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-white mb-5">Listado de Academias en Mallorca</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Palma de Mallorca</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">BJJ Palma Mallorca</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Head Coach BJJ Palma</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Carrer Salvador Dalí 42, 07011 Palma, Illes Balears</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34601569944" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://bjjpalma.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Las Palmas de Gran Canaria</span>
+              <span class="text-xs font-semibold text-amber-400">★ 5.0</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Daniel Ladero Academy BJJ</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Daniel Ladero</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Calle Lentisco 91, 35018 Las Palmas de Gran Canaria</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34620857684" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Daniel+Ladero+Academy+BJJ+Las+Palmas+de+Gran+Canaria+Espa%C3%B1a" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Palma de Mallorca</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Mallorca BJJ / Checkmat</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Instructor Certificado</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Carrer del Gremi de Sabaters 21, 07009 Palma</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34671339012" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.instagram.com/mallorcabjj/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Palma de Mallorca</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Gracie Barra Palma de Mallorca</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Instructor Certificado GB</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Avinguda d&#x27;Alexandre Rosselló 28, 07002 Palma</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34639458120" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.instagram.com/gbpalma/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Ibiza</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Ibiza Jiu Jitsu / Gracie Barra Ibiza</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Instructor Certificado GB</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Avinguda d&#x27;Ignasi Wallis 36, 07800 Eivissa</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34665891240" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.instagram.com/ibizajiujitsu/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Mahón</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Menorca BJJ Academy</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Instructor Certificado</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Camí des Castell 45, 07702 Maó</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34672189034" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.instagram.com/menorcabjj/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Las Palmas</span>
+              <span class="text-xs font-semibold text-amber-400">★ 4.9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Taz Jinámar Gran Canaria</h3>
+            <p class="text-xs text-slate-400 mb-2">🥋 Coach: Instructor Certificado</p>
+            <p class="text-xs text-slate-400 mb-3">📍 Carretera General de Jinámar 42, 35220 Las Palmas</p>
+            <p class="text-xs text-slate-500 mb-3">🕒 Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat</p>
+            <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">No-Gi</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Kids</span><span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Competición</span></div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <a href="https://wa.me/34628194480" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.instagram.com/tazjinamar/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-white mb-5">Próximos Torneos de BJJ en Mallorca</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">Smoothcomp</span>
+              <span class="text-xs text-slate-300">📅 2027-02-06</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">CIRCUITO CANARIO DE BJJ 2026\/27 - 4ª Etapa</h3>
+            <p class="text-xs text-slate-400 mb-3">📍 Las Palmas de Gran Canaria (Smoothcomp Oficial)</p>
+          </div>
+          <a href="https://circuitocanariobjj.smoothcomp.com/es/event/37065" target="_blank" rel="noopener" class="text-xs font-bold text-amber-400 hover:text-amber-300">Calendario Oficial ↗</a>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 mb-10">
+      <h2 class="text-lg font-bold text-white mb-3">Preguntas frecuentes sobre entrenar BJJ en Mallorca</h2>
+      <div class="space-y-3 text-sm text-slate-400">
+        <p><strong class="text-slate-200">¿Puedo probar una clase gratis?</strong> La mayoría de las academias de Mallorca en nuestro directorio ofrecen una primera clase de prueba sin compromiso para principiantes.</p>
+        <p><strong class="text-slate-200">¿Necesito kimono (Gi) el primer día?</strong> No hace falta comprar un Gi antes de empezar; muchas escuelas prestan kimono o te permiten probar en clase de No-Gi (Grappling) con ropa deportiva.</p>
+        <p><strong class="text-slate-200">¿Falta tu academia en Mallorca?</strong> <a href="/" class="text-amber-400 underline">Envíanos los datos gratis desde la portada de JIU-JITSU.ES</a>.</p>
+      </div>
+    </section>
+
+    <section class="border-t border-slate-800 pt-8">
+      <h3 class="text-sm font-bold text-slate-300 mb-3">Explorar otras ciudades de España:</h3>
+      <div class="flex flex-wrap gap-2">
+        <a href="/madrid/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Madrid</a><a href="/barcelona/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Barcelona</a><a href="/valencia/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Valencia</a><a href="/sevilla/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Sevilla</a><a href="/malaga/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Málaga</a><a href="/zaragoza/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Zaragoza</a><a href="/bilbao/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Bilbao</a><a href="/alicante/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Alicante</a><a href="/murcia/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Murcia</a><a href="/granada/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Granada</a><a href="/salamanca/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en Salamanca</a>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-400 hover:bg-amber-500/20 transition">Ver mapa completo de España →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © 2026 JIU-JITSU.ES — Directorio Oficial de Jiu-Jitsu Brasileño y Grappling en España
+  </footer>
+
+  <script>
+    const marcadores = [{"nombre": "BJJ Palma Mallorca", "lat": 39.5824, "lng": 2.6321, "direccion": "Carrer Salvador Dalí 42, 07011 Palma, Illes Balears"}, {"nombre": "Daniel Ladero Academy BJJ", "lat": 28.0934, "lng": -15.4482, "direccion": "Calle Lentisco 91, 35018 Las Palmas de Gran Canaria"}, {"nombre": "Mallorca BJJ / Checkmat", "lat": 39.601, "lng": 2.668, "direccion": "Carrer del Gremi de Sabaters 21, 07009 Palma"}, {"nombre": "Gracie Barra Palma de Mallorca", "lat": 39.5735, "lng": 2.655, "direccion": "Avinguda d'Alexandre Rosselló 28, 07002 Palma"}, {"nombre": "Ibiza Jiu Jitsu / Gracie Barra Ibiza", "lat": 38.9125, "lng": 1.4315, "direccion": "Avinguda d'Ignasi Wallis 36, 07800 Eivissa"}, {"nombre": "Menorca BJJ Academy", "lat": 39.8855, "lng": 4.265, "direccion": "Camí des Castell 45, 07702 Maó"}, {"nombre": "Taz Jinámar Gran Canaria", "lat": 28.035, "lng": -15.418, "direccion": "Carretera General de Jinámar 42, 35220 Las Palmas"}];
+    const map = L.map('mapa-ciudad').setView([39.5696, 2.6502], 10);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+    marcadores.forEach(m => {
+      L.marker([m.lat, m.lng]).addTo(map).bindPopup(`<b>${m.nombre}</b><br>${m.direccion}`);
+    });
+  </script>
+</body>
+</html>
