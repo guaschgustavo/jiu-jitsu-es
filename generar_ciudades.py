@@ -58,6 +58,83 @@ CIUDADES_TOP_5 = [
         "zoom": 10,
         "match_provincias": ["málaga", "malaga"],
         "match_ciudades": ["malaga", "torremolinos", "marbella", "fuengirola", "antequera"]
+    },
+    {
+        "slug": "zaragoza",
+        "nombre": "Zaragoza",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Zaragoza | Mapa y Clases",
+        "descripcion": "Encuentra dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en Zaragoza. Mapa interactivo, academias verificadas, horarios y próximos torneos en Aragón.",
+        "lat": 41.6488,
+        "lng": -0.8891,
+        "zoom": 12,
+        "match_provincias": ["zaragoza"],
+        "match_ciudades": ["zaragoza"]
+    },
+    {
+        "slug": "bilbao",
+        "nombre": "Bilbao",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Bilbao | Mapa y Clases",
+        "descripcion": "Directorio de academias de BJJ y Grappling en Bilbao, Barakaldo y Getxo. Consulta el mapa interactivo, clases de Gi y No-Gi y torneos en el País Vasco.",
+        "lat": 43.2630,
+        "lng": -2.9350,
+        "zoom": 11,
+        "match_provincias": ["vizcaya", "bizkaia"],
+        "match_ciudades": ["bilbao", "barakaldo", "getxo", "portugalete", "santurtzi"]
+    },
+    {
+        "slug": "alicante",
+        "nombre": "Alicante",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Alicante | Mapa y Clases",
+        "descripcion": "Descubre las mejores escuelas de Jiu-Jitsu Brasileño en Alicante, Elche y Benidorm. Mapa interactivo, clases de prueba y competiciones en la Costa Blanca.",
+        "lat": 38.3452,
+        "lng": -0.4810,
+        "zoom": 10,
+        "match_provincias": ["alicante", "alacant"],
+        "match_ciudades": ["alicante", "elche", "benidorm", "san-vicente-del-raspeig", "torrevieja"]
+    },
+    {
+        "slug": "murcia",
+        "nombre": "Murcia",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Murcia | Mapa y Clases",
+        "descripcion": "Dónde entrenar Jiu-Jitsu Brasileño (Gi y No-Gi) en Murcia y Cartagena. Listado de academias verificadas, ubicación exacta y torneos de BJJ.",
+        "lat": 37.9922,
+        "lng": -1.1307,
+        "zoom": 11,
+        "match_provincias": ["murcia"],
+        "match_ciudades": ["murcia", "cartagena", "molina-de-segura", "alcantarilla"]
+    },
+    {
+        "slug": "mallorca",
+        "nombre": "Mallorca",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Mallorca | Mapa y Clases",
+        "descripcion": "Directorio oficial de academias de BJJ y Grappling en Palma de Mallorca e Islas Baleares. Mapa interactivo, horarios y clases de prueba.",
+        "lat": 39.5696,
+        "lng": 2.6502,
+        "zoom": 10,
+        "match_provincias": ["islas baleares", "illes balears", "baleares"],
+        "match_ciudades": ["palma", "palma-de-mallorca", "mallorca", "calvia", "inca", "manacor"]
+    },
+    {
+        "slug": "granada",
+        "nombre": "Granada",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Granada | Mapa y Clases",
+        "descripcion": "Encuentra dónde entrenar Jiu-Jitsu Brasileño y Grappling en Granada. Mapa de academias verificadas, contacto directo y torneos en Andalucía.",
+        "lat": 37.1773,
+        "lng": -3.5986,
+        "zoom": 12,
+        "match_provincias": ["granada"],
+        "match_ciudades": ["granada", "armilla", "maracena"]
+    },
+    {
+        "slug": "salamanca",
+        "nombre": "Salamanca",
+        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Salamanca | Mapa y Clases",
+        "descripcion": "Dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en Salamanca. Consulta el mapa interactivo, escuelas verificadas y clases para principiantes.",
+        "lat": 40.9701,
+        "lng": -5.6635,
+        "zoom": 12,
+        "match_provincias": ["salamanca"],
+        "match_ciudades": ["salamanca"]
     }
 ]
 
