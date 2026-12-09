@@ -33,6 +33,6 @@ jobs:
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add torneos.json index.html sitemap.xml madrid barcelona valencia sevilla malaga
+          git add .
           git diff --staged --quiet || git commit -m "Auto-update: Torneos BJJ con enlaces directos"
           git push
