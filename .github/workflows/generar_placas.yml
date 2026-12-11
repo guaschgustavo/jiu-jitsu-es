@@ -1,0 +1,38 @@
+name: Generar Placas de Torneos
+
+on:
+  schedule:
+    # Todos los jueves a las 17:30 UTC (14:30 Argentina / 18:30 España)
+    - cron: '30 17 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Generar placas Feed y Story
+        run: python generar_placas_torneos.py
+
+      - name: Guardar imágenes en el repositorio
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add redes/torneos.jpeg redes/torneos-story.jpeg
+          git diff --staged --quiet || git commit -m "Actualizar placas de torneos (Feed + Story)"
+          git push
