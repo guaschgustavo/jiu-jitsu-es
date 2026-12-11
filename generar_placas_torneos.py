@@ -40,7 +40,7 @@ def formatear_modalidad(t):
     return str(mod)
 
 def construir_html(torneos, es_story=False):
-    max_items = 7 if es_story else 6
+    max_items = 7 if es_story else 5
     visibles = torneos[:max_items]
     extra = len(torneos) - len(visibles)
 
@@ -73,12 +73,17 @@ def construir_html(torneos, es_story=False):
         </div>
         """
 
-    extra_html = f'<div class="extra">+ {extra} torneos más en www.jiu-jitsu.es</div>' if extra > 0 else ""
+    palabra = "torneo" if extra == 1 else "torneos"
+    extra_html = f'<div class="extra">+ {extra} {palabra} más en www.jiu-jitsu.es</div>' if extra > 0 else ""
+
     width, height = (1080, 1920) if es_story else (1080, 1080)
-    pad_top = "140px" if es_story else "42px"
-    pad_bottom = "130px" if es_story else "38px"
-    card_pad = "22px 26px" if es_story else "14px 20px"
-    title_size = "32px" if es_story else "27px"
+    pad_top = "140px" if es_story else "32px"
+    pad_bottom = "130px" if es_story else "30px"
+    card_pad = "22px 26px" if es_story else "12px 18px"
+    gap_list = "18px" if es_story else "12px"
+    title_size = "32px" if es_story else "25px"
+    h1_size = "74px" if es_story else "64px"
+    date_size = "86px" if es_story else "74px"
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -98,49 +103,49 @@ def construir_html(torneos, es_story=False):
   .handle {{
     display: inline-block; background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
-    padding: 8px 26px; font-size: 24px; font-weight: 600; color: #e2e8f0; margin-bottom: 18px;
+    padding: 6px 24px; font-size: 22px; font-weight: 600; color: #e2e8f0; margin-bottom: 12px;
   }}
-  h1 {{ font-size: 74px; font-weight: 900; letter-spacing: 1px; line-height: 1.05; }}
+  h1 {{ font-size: {h1_size}; font-weight: 900; letter-spacing: 1px; line-height: 1.05; }}
   .sub-bar {{
-    display: inline-block; margin-top: 14px;
+    display: inline-block; margin-top: 10px;
     background: linear-gradient(90deg, #f5b700, #ffd166);
-    color: #0b1628; font-weight: 900; font-size: 26px;
-    padding: 10px 28px; border-radius: 8px; letter-spacing: 0.5px;
+    color: #0b1628; font-weight: 900; font-size: 24px;
+    padding: 8px 26px; border-radius: 8px; letter-spacing: 0.5px;
   }}
-  .rango {{ margin-top: 12px; font-size: 23px; font-weight: 700; color: #cbd5e1; letter-spacing: 1px; }}
-  .list {{ display: flex; flex-direction: column; gap: 16px; margin: 24px 0; flex-grow: 1; justify-content: center; }}
+  .rango {{ margin-top: 10px; font-size: 21px; font-weight: 700; color: #cbd5e1; letter-spacing: 1px; }}
+  .list {{ display: flex; flex-direction: column; gap: {gap_list}; margin: 16px 0; flex-grow: 1; justify-content: center; }}
   .card {{
-    display: flex; align-items: center; gap: 22px;
+    display: flex; align-items: center; gap: 20px;
     background: rgba(15, 30, 56, 0.85);
     border: 2px solid rgba(56, 139, 253, 0.35);
     border-radius: 16px; padding: {card_pad};
   }}
   .date-box {{
-    min-width: 92px; height: 86px; border-radius: 12px;
+    min-width: 84px; height: {date_size}; border-radius: 12px;
     background: linear-gradient(180deg, #ffd166, #f5b700);
     color: #0b1628; display: flex; flex-direction: column;
     align-items: center; justify-content: center; flex-shrink: 0;
   }}
-  .day {{ font-size: 40px; font-weight: 900; line-height: 1; }}
-  .month {{ font-size: 20px; font-weight: 800; margin-top: 2px; }}
+  .day {{ font-size: 36px; font-weight: 900; line-height: 1; }}
+  .month {{ font-size: 18px; font-weight: 800; margin-top: 2px; }}
   .info {{ overflow: hidden; }}
   .title {{
     font-size: {title_size}; font-weight: 800; color: #ffffff;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }}
-  .meta {{ font-size: 21px; color: #cbd5e1; margin-top: 6px; }}
-  .extra {{ text-align: center; font-size: 22px; color: #ffd166; font-weight: 700; margin-top: 6px; }}
+  .meta {{ font-size: 19px; color: #cbd5e1; margin-top: 4px; }}
+  .extra {{ text-align: center; font-size: 20px; color: #ffd166; font-weight: 700; margin-top: 4px; }}
   .footer {{
-    border-top: 2px solid rgba(255,255,255,0.12); padding-top: 20px;
+    border-top: 2px solid rgba(255,255,255,0.12); padding-top: 16px;
     display: flex; justify-content: space-between; align-items: center;
   }}
   .url-box {{
-    border: 2px solid #f5b700; border-radius: 10px; padding: 10px 26px;
-    font-size: 28px; font-weight: 900; color: #ffffff; letter-spacing: 1px;
+    border: 2px solid #f5b700; border-radius: 10px; padding: 8px 24px;
+    font-size: 26px; font-weight: 900; color: #ffffff; letter-spacing: 1px;
   }}
-  .brand {{ font-size: 26px; font-weight: 900; text-align: right; }}
+  .brand {{ font-size: 24px; font-weight: 900; text-align: right; }}
   .brand span {{ color: #38bdf8; }}
-  .brand small {{ display: block; font-size: 14px; font-weight: 600; color: #94a3b8; letter-spacing: 1.5px; }}
+  .brand small {{ display: block; font-size: 13px; font-weight: 600; color: #94a3b8; letter-spacing: 1.5px; }}
 </style>
 </head>
 <body>
