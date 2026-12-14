@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
@@ -7,44 +7,74 @@ import requests
 
 ARCHIVO_JSON = "torneos.json"
 ARCHIVO_HTML = "index.html"
+DIAS_GRACIA_PASADOS = 1
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
     "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
 }
 
 MESES_MAP = {
     "jan": "01", "ene": "01", "feb": "02", "mar": "03", "apr": "04", "abr": "04",
     "may": "05", "jun": "06", "jul": "07", "aug": "08", "ago": "08", "sep": "09",
-    "set": "09", "oct": "10", "nov": "11", "dec": "12", "dic": "12"
+    "set": "09", "oct": "10", "nov": "11", "dec": "12", "dic": "12",
 }
+
+PALABRAS_BJJ = (
+    "bjj", "jiu jitsu", "jiu-jitsu", "jiujitsu",
+    "grappling", "submission", "no-gi", "nogi", "adcc", "ibjjf", "ajp"
+)
+
+PALABRAS_EXCLUIDAS = (
+    "judo", "sanda", "mma", "kickboxing", "kick boxing",
+    "muay thai", "muaythai", "boxeo", "boxing", "karate", "taekwondo"
+)
+
+
+def limpiar_texto(texto):
+    if not texto:
+        return ""
+    limpio = str(texto).replace("\\/", "/").strip()
+    limpio = re.sub(r"\s+", " ", limpio)
+    return limpio
+
+
+def es_evento_bjj_grappling(nombre, circuito=""):
+    texto = f"{nombre or ''} {circuito or ''}".lower()
+    if any(p in texto for p in PALABRAS_BJJ):
+        return True
+    if any(p in texto for p in PALABRAS_EXCLUIDAS):
+        return False
+    return True
+
 
 def url_respaldo_espana(nombre, circuito="Smoothcomp"):
     q = urllib.parse.quote_plus(nombre)
-    c = circuito.upper()
+    c = (circuito or "").upper()
     if "IBJJF" in c:
         return "https://ibjjf.com/events/championships"
     if "AJP" in c:
         return "https://ajptour.com/en/events/upcoming"
     return f"https://smoothcomp.com/es/events/upcoming?search={q}&countries=ES"
 
+
+def fecha_corte_iso():
+    hoy_utc = datetime.now(timezone.utc).date()
+    corte = hoy_utc - timedelta(days=DIAS_GRACIA_PASADOS)
+    return corte.strftime("%Y-%m-%d")
+
+
+def es_vigente(fecha_iso, corte_iso):
+    if not fecha_iso:
+        return True
+    return str(fecha_iso) >= corte_iso
+
+
 TORNEOS_BASE = [
-    {"id": "sc-green-capital-2026", "nombre": "Green Capital 2026 (Nordfighter)", "fecha": "2026-11-14", "ciudad": "Vitoria-Gasteiz", "recinto": "Polideportivo Vitoria-Gasteiz, Álava", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/35054"},
-    {"id": "sc-vinyols-challenge-fall-2026", "nombre": "Vinyols Challenge Fall 2026", "fecha": "2026-11-14", "ciudad": "Vinyols i els Arcs (Tarragona)", "recinto": "Pavelló Municipal Vinyols i els Arcs", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/33733"},
-    {"id": "sc-european-cup-guadalajara-2026", "nombre": "European Cup 2026 / Gi - No Gi / Kids", "fecha": "2026-11-15", "ciudad": "Guadalajara", "recinto": "Palacio Multiusos de Guadalajara", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-bjjpro-zaragoza-2026", "nombre": "BJJPRO Zaragoza 2026 | Oso Duro (D-BJJ)", "fecha": "2026-11-15", "ciudad": "Zaragoza", "recinto": "Polideportivo Municipal Siglo XXI", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://dbjj.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-europe-cup-valencia-2026", "nombre": "Europe Cup BJJ 2026 (Spain BJJ Tour)", "fecha": "2026-11-21", "ciudad": "Valencia", "recinto": "Pabellón Municipal de Valencia (FIJJD)", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34652"},
-    {"id": "sc-open-cantabria-2026", "nombre": "Open Cantabria 2026 | Oso Duro (D-BJJ)", "fecha": "2026-11-21", "ciudad": "Soto de la Marina (Cantabria)", "recinto": "Polideportivo Soto de la Marina", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://dbjj.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-aranha-interclub-2026", "nombre": "Aranha Interclub 2026 (Niños & Adultos)", "fecha": "2026-11-28", "ciudad": "Barcelona", "recinto": "Sede Aranha BJJ Barcelona", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://smoothcomp.com/es/events/upcoming?search=Aranha+Interclub&countries=ES"},
-    {"id": "torneo-madrid-autumn-2026", "nombre": "Madrid Autumn International Open IBJJF Championship", "fecha": "2026-11-28", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Europa (Leganés)", "circuito": "IBJJF", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ibjjf.com/events/championships"},
-    {"id": "sc-spain-bjj-cup-sevilla-2026", "nombre": "Spain BJJ Cup Gi & No-Gi 2026 (Spain BJJ Tour)", "fecha": "2026-12-05", "ciudad": "Sevilla", "recinto": "Centro Deportivo Sevilla (FIJJD)", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-grand-slam-baiona-2026", "nombre": "Grand Slam Baiona | D-BJJ", "fecha": "2026-12-05", "ciudad": "Baiona (Pontevedra)", "recinto": "Pabellón Municipal de Deportes de Baiona", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://dbjj.smoothcomp.com/es/event/34473"},
-    {"id": "sc-bcn-challenge-winter-2026", "nombre": "BCN Challenge Winter 2026", "fecha": "2026-12-05", "ciudad": "El Papiol (Barcelona)", "recinto": "Pavelló Poliesportiu Municipal El Papiol", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/32650"},
-    {"id": "sc-wn-pro-opens-madrid-2026", "nombre": "WN Pro Opens - Madrid", "fecha": "2026-12-06", "ciudad": "Alcobendas (Madrid)", "recinto": "Polideportivo Alcobendas, Madrid", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/events/upcoming?search=WN+Pro+Opens+Madrid&countries=ES"},
-    {"id": "sc-campeonato-espana-adcc-2026", "nombre": "Campeonato de España ADCC", "fecha": "2026-12-12", "ciudad": "La Nucía (Alicante)", "recinto": "Ciutat Esportiva Camilo Cano (La Nucía)", "circuito": "ADCC", "modalidades": ["No-Gi"], "enlace": "https://adcc-spain.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-kimura-cup-zaragoza-2026", "nombre": "Kimura Cup Zaragoza 2026", "fecha": "2026-12-12", "ciudad": "Zaragoza", "recinto": "Pabellón Deportivo Zaragoza (Tour 26/27)", "circuito": "Kimura Cup", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://kimuracup.smoothcomp.com/es/events/upcoming"},
-    {"id": "sc-all-stars-bjj-madrid-2026", "nombre": "All Stars BJJ Madrid", "fecha": "2026-12-13", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Madrid", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://allstarsbjj.smoothcomp.com/es/event/33644"},
-    {"id": "sc-nacional-euskadi-2026", "nombre": "Nacional de Euskadi 2026 | Oso Duro", "fecha": "2026-12-13", "ciudad": "Zamudio (Vizcaya - Euskadi)", "recinto": "Polideportivo Zamudio", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://dbjj.smoothcomp.com/es/events/upcoming"},
     {"id": "sc-ibiza-bjj-cup-2026", "nombre": "Ibiza BJJ Cup Gi & No-Gi 2026 (Spain BJJ Tour)", "fecha": "2026-12-19", "ciudad": "Santa Eulària des Riu (Ibiza)", "recinto": "Polideportivo Municipal Santa Eulària, Ibiza (FIJJD)", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34443"},
     {"id": "sc-gsls-albacete-open-2026", "nombre": "GSLS Albacete International Open", "fecha": "2026-12-19", "ciudad": "Albacete", "recinto": "Pabellón Universitario de Albacete", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://gsl-spain.smoothcomp.com/es/event/33821"},
     {"id": "sc-dojjo-open-altea-2027", "nombre": "Dojjo Open Challenge Altea", "fecha": "2027-01-09", "ciudad": "Altea (Alicante)", "recinto": "Palau dels Esports Vila d'Altea", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/events/upcoming?search=Dojjo+Open+Challenge+Altea&countries=ES"},
@@ -57,8 +87,9 @@ TORNEOS_BASE = [
     {"id": "torneo-madrid-spring-ibjjf-2027", "nombre": "Madrid Spring International Open IBJJF Championship", "fecha": "2027-03-27", "ciudad": "Madrid", "recinto": "Polideportivo Municipal Gallur", "circuito": "IBJJF", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ibjjf.com/events/championships"},
     {"id": "sc-abierto-leon-dbjj-2027", "nombre": "Abierto de León | D-BJJ 2027", "fecha": "2027-04-24", "ciudad": "León", "recinto": "Palacio de los Deportes de León", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/35370"},
     {"id": "torneo-barcelona-open-ibjjf-2027", "nombre": "Barcelona International Open IBJJF Championship", "fecha": "2027-05-15", "ciudad": "Barcelona", "recinto": "Complex Esportiu Municipal Mar Bella", "circuito": "IBJJF", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ibjjf.com/events/championships"},
-    {"id": "sc-grappling-industries-madrid-2027", "nombre": "Grappling Industries Madrid (Round Robin)", "fecha": "2027-05-22", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Madrid", "circuito": "Grappling Industries", "modalidades": ["Gi", "No-Gi"], "enlace": "https://grapplingindustries.smoothcomp.com/es/events/upcoming"}
+    {"id": "sc-grappling-industries-madrid-2027", "nombre": "Grappling Industries Madrid (Round Robin)", "fecha": "2027-05-22", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Madrid", "circuito": "Grappling Industries", "modalidades": ["Gi", "No-Gi"], "enlace": "https://grapplingindustries.smoothcomp.com/es/events/upcoming"},
 ]
+
 
 def parsear_fecha_sc(texto_fecha):
     if not texto_fecha:
@@ -72,12 +103,13 @@ def parsear_fecha_sc(texto_fecha):
         mes_str = m_txt.group(2).lower()[:3]
         mes = MESES_MAP.get(mes_str)
         if mes:
-            hoy = datetime.utcnow()
+            hoy = datetime.now(timezone.utc)
             anio = hoy.year
             if int(mes) < hoy.month - 1:
                 anio += 1
             return f"{anio}-{mes}-{dia}"
     return None
+
 
 def descubrir_eventos_smoothcomp_espana():
     encontrados = []
@@ -91,15 +123,20 @@ def descubrir_eventos_smoothcomp_espana():
         for match in patron_ev.finditer(r.text):
             bloque = match.group(0)
             ev_id = match.group(1)
-            titulo = match.group(2).encode("utf-8").decode("unicode_escape", errors="ignore").strip()
+            titulo_raw = match.group(2).encode("utf-8").decode("unicode_escape", errors="ignore")
+            titulo = limpiar_texto(titulo_raw)
+
+            if not es_evento_bjj_grappling(titulo, "Smoothcomp"):
+                continue
 
             url_m = re.search(r'"url"\s*:\s*"([^"]+)"', bloque)
-            link = url_m.group(1).replace("\\/", "/") if url_m else f"https://smoothcomp.com/es/event/{ev_id}"
+            link = limpiar_texto(url_m.group(1)) if url_m else f"https://smoothcomp.com/es/event/{ev_id}"
             if "/en/event/" in link:
                 link = link.replace("/en/event/", "/es/event/")
 
             city_m = re.search(r'"location_city"\s*:\s*"([^"]+)"', bloque)
-            ciudad = city_m.group(1).encode("utf-8").decode("unicode_escape", errors="ignore").strip() if city_m else "España"
+            ciudad_raw = city_m.group(1).encode("utf-8").decode("unicode_escape", errors="ignore") if city_m else "España"
+            ciudad = limpiar_texto(ciudad_raw) or "España"
 
             date_m = re.search(r'"(?:startdate|datestart|date)"\s*:\s*"([^"]+)"', bloque)
             fecha_iso = parsear_fecha_sc(date_m.group(1)) if date_m else None
@@ -119,9 +156,11 @@ def descubrir_eventos_smoothcomp_espana():
         print(f"Aviso en escaneo vivo de Smoothcomp: {e}")
     return encontrados
 
+
 def main():
+    corte_iso = fecha_corte_iso()
     eventos_vivos = descubrir_eventos_smoothcomp_espana()
-    print(f"Eventos en España detectados en vivo en Smoothcomp: {len(eventos_vivos)}")
+    print(f"Eventos BJJ/Grappling en España detectados en Smoothcomp: {len(eventos_vivos)}")
 
     torneos_finales = []
     ids_usados = set()
@@ -129,8 +168,16 @@ def main():
 
     for t in TORNEOS_BASE:
         item = dict(t)
-        nom_low = item["nombre"].lower()
+        item["nombre"] = limpiar_texto(item.get("nombre"))
+        item["ciudad"] = limpiar_texto(item.get("ciudad"))
+        item["recinto"] = limpiar_texto(item.get("recinto"))
 
+        if not es_evento_bjj_grappling(item["nombre"], item.get("circuito")):
+            continue
+        if not es_vigente(item.get("fecha"), corte_iso):
+            continue
+
+        nom_low = item["nombre"].lower()
         for ev in eventos_vivos:
             ev_nom = ev["nombre"].lower()
             if ev_nom in nom_low or nom_low in ev_nom:
@@ -139,7 +186,7 @@ def main():
                 break
 
         if not item.get("enlace"):
-            item["enlace"] = url_respaldo_espana(item["nombre"], item["circuito"])
+            item["enlace"] = url_respaldo_espana(item["nombre"], item.get("circuito", "Smoothcomp"))
 
         m_id = re.search(r"/event/(\d+)", item["enlace"])
         if m_id:
@@ -151,7 +198,12 @@ def main():
     nuevos_agregados = 0
     for ev in eventos_vivos:
         ev_nom = ev["nombre"].lower()
-        if ev["event_id"] not in ids_usados and ev_nom not in nombres_usados and ev["fecha"]:
+        if (
+            ev["event_id"] not in ids_usados
+            and ev_nom not in nombres_usados
+            and ev["fecha"]
+            and es_vigente(ev["fecha"], corte_iso)
+        ):
             torneos_finales.append({
                 "id": ev["id"],
                 "nombre": ev["nombre"],
@@ -166,6 +218,7 @@ def main():
             nombres_usados.add(ev_nom)
             nuevos_agregados += 1
 
+    torneos_finales.sort(key=lambda x: x.get("fecha") or "9999-12-31")
     print(f"Torneos nuevos auto-agregados desde Smoothcomp España: {nuevos_agregados}")
 
     with open(ARCHIVO_JSON, "w", encoding="utf-8") as f:
@@ -185,7 +238,8 @@ def main():
         with open(ARCHIVO_HTML, "w", encoding="utf-8") as f:
             f.write(html_nuevo)
 
-    print(f"Exito! Total de {len(torneos_finales)} torneos guardados en {ARCHIVO_JSON} e {ARCHIVO_HTML}.")
+    print(f"Éxito! Total de {len(torneos_finales)} torneos vigentes guardados en {ARCHIVO_JSON} e {ARCHIVO_HTML}.")
+
 
 if __name__ == "__main__":
     main()
