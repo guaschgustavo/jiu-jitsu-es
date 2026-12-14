@@ -1,217 +1,5 @@
 [
   {
-    "id": "sc-green-capital-2026",
-    "nombre": "Green Capital 2026 (Nordfighter)",
-    "fecha": "2026-11-14",
-    "ciudad": "Vitoria-Gasteiz",
-    "recinto": "Polideportivo Vitoria-Gasteiz, Álava",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35054"
-  },
-  {
-    "id": "sc-vinyols-challenge-fall-2026",
-    "nombre": "Vinyols Challenge Fall 2026",
-    "fecha": "2026-11-14",
-    "ciudad": "Vinyols i els Arcs (Tarragona)",
-    "recinto": "Pavelló Municipal Vinyols i els Arcs",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/33733"
-  },
-  {
-    "id": "sc-european-cup-guadalajara-2026",
-    "nombre": "European Cup 2026 / Gi - No Gi / Kids",
-    "fecha": "2026-11-15",
-    "ciudad": "Guadalajara",
-    "recinto": "Palacio Multiusos de Guadalajara",
-    "circuito": "AEBJJ / FIJJD",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://spainbjjtour.smoothcomp.com/es/events/upcoming"
-  },
-  {
-    "id": "sc-bjjpro-zaragoza-2026",
-    "nombre": "BJJPRO Zaragoza 2026 | Oso Duro (D-BJJ)",
-    "fecha": "2026-11-15",
-    "ciudad": "Zaragoza",
-    "recinto": "Polideportivo Municipal Siglo XXI",
-    "circuito": "D-BJJ / Oso Duro",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://dbjj.smoothcomp.com/es/events/upcoming"
-  },
-  {
-    "id": "sc-europe-cup-valencia-2026",
-    "nombre": "Europe Cup BJJ 2026 (Spain BJJ Tour)",
-    "fecha": "2026-11-21",
-    "ciudad": "Valencia",
-    "recinto": "Pabellón Municipal de Valencia (FIJJD)",
-    "circuito": "AEBJJ / FIJJD",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34652"
-  },
-  {
-    "id": "sc-open-cantabria-2026",
-    "nombre": "Open Cantabria 2026 | Oso Duro (D-BJJ)",
-    "fecha": "2026-11-21",
-    "ciudad": "Soto de la Marina (Cantabria)",
-    "recinto": "Polideportivo Soto de la Marina",
-    "circuito": "D-BJJ / Oso Duro",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://dbjj.smoothcomp.com/es/events/upcoming"
-  },
-  {
-    "id": "sc-aranha-interclub-2026",
-    "nombre": "Aranha Interclub 2026 (Niños & Adultos)",
-    "fecha": "2026-11-28",
-    "ciudad": "Barcelona",
-    "recinto": "Sede Aranha BJJ Barcelona",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://smoothcomp.com/es/events/upcoming?search=Aranha+Interclub&countries=ES"
-  },
-  {
-    "id": "torneo-madrid-autumn-2026",
-    "nombre": "Madrid Autumn International Open IBJJF Championship",
-    "fecha": "2026-11-28",
-    "ciudad": "Madrid",
-    "recinto": "Pabellón Deportivo Europa (Leganés)",
-    "circuito": "IBJJF",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://ibjjf.com/events/championships"
-  },
-  {
-    "id": "sc-spain-bjj-cup-sevilla-2026",
-    "nombre": "Spain BJJ Cup Gi & No-Gi 2026 (Spain BJJ Tour)",
-    "fecha": "2026-12-05",
-    "ciudad": "Sevilla",
-    "recinto": "Centro Deportivo Sevilla (FIJJD)",
-    "circuito": "AEBJJ / FIJJD",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://spainbjjtour.smoothcomp.com/es/events/upcoming"
-  },
-  {
-    "id": "sc-grand-slam-baiona-2026",
-    "nombre": "Grand Slam Baiona | D-BJJ",
-    "fecha": "2026-12-05",
-    "ciudad": "Baiona (Pontevedra)",
-    "recinto": "Pabellón Municipal de Deportes de Baiona",
-    "circuito": "D-BJJ / Oso Duro",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://dbjj.smoothcomp.com/es/event/34473"
-  },
-  {
-    "id": "sc-bcn-challenge-winter-2026",
-    "nombre": "BCN Challenge Winter 2026",
-    "fecha": "2026-12-05",
-    "ciudad": "El Papiol (Barcelona)",
-    "recinto": "Pavelló Poliesportiu Municipal El Papiol",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/32650"
-  },
-  {
-    "id": "sc-wn-pro-opens-madrid-2026",
-    "nombre": "WN Pro Opens - Madrid",
-    "fecha": "2026-12-06",
-    "ciudad": "Alcobendas (Madrid)",
-    "recinto": "Polideportivo Alcobendas, Madrid",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/events/upcoming?search=WN+Pro+Opens+Madrid&countries=ES"
-  },
-  {
-    "id": "sc-campeonato-espana-adcc-2026",
-    "nombre": "Campeonato de España ADCC",
-    "fecha": "2026-12-12",
-    "ciudad": "La Nucía (Alicante)",
-    "recinto": "Ciutat Esportiva Camilo Cano (La Nucía)",
-    "circuito": "ADCC",
-    "modalidades": [
-      "No-Gi"
-    ],
-    "enlace": "https://adcc-spain.smoothcomp.com/es/event/35745"
-  },
-  {
-    "id": "sc-kimura-cup-zaragoza-2026",
-    "nombre": "Kimura Cup Zaragoza 2026",
-    "fecha": "2026-12-12",
-    "ciudad": "Zaragoza",
-    "recinto": "Pabellón Deportivo Zaragoza (Tour 26/27)",
-    "circuito": "Kimura Cup",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://kimuracup.smoothcomp.com/es/event/35155"
-  },
-  {
-    "id": "sc-all-stars-bjj-madrid-2026",
-    "nombre": "All Stars BJJ Madrid",
-    "fecha": "2026-12-13",
-    "ciudad": "Madrid",
-    "recinto": "Pabellón Deportivo Madrid",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://allstarsbjj.smoothcomp.com/es/event/33644"
-  },
-  {
-    "id": "sc-nacional-euskadi-2026",
-    "nombre": "Nacional de Euskadi 2026 | Oso Duro",
-    "fecha": "2026-12-13",
-    "ciudad": "Zamudio (Vizcaya - Euskadi)",
-    "recinto": "Polideportivo Zamudio",
-    "circuito": "D-BJJ / Oso Duro",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://dbjj.smoothcomp.com/es/event/35539"
-  },
-  {
     "id": "sc-ibiza-bjj-cup-2026",
     "nombre": "Ibiza BJJ Cup Gi & No-Gi 2026 (Spain BJJ Tour)",
     "fecha": "2026-12-19",
@@ -266,6 +54,19 @@
     "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34442"
   },
   {
+    "id": "sc-auto-34104",
+    "nombre": "DOJJO OPEN ALTEA",
+    "fecha": "2027-01-09",
+    "ciudad": "Altea",
+    "recinto": "Altea (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://isbjja.smoothcomp.com/es/event/34104"
+  },
+  {
     "id": "sc-euskadi-bjj-cup-2027",
     "nombre": "Euskadi BJJ Cup Gi & No-Gi 2027 (Spain BJJ Tour)",
     "fecha": "2027-01-30",
@@ -292,6 +93,58 @@
       "Kids"
     ],
     "enlace": "https://kimuracup.smoothcomp.com/es/event/35753"
+  },
+  {
+    "id": "sc-auto-35839",
+    "nombre": "IFK European Championship 2027",
+    "fecha": "2027-02-05",
+    "ciudad": "Santa Susana, Barcelona",
+    "recinto": "Santa Susana, Barcelona (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/35839"
+  },
+  {
+    "id": "sc-auto-37065",
+    "nombre": "CIRCUITO CANARIO DE BJJ 2026/27 - 4ª Etapa",
+    "fecha": "2027-02-06",
+    "ciudad": "Las Palmas de Gran Canaria",
+    "recinto": "Las Palmas de Gran Canaria (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://circuitocanariobjj.smoothcomp.com/es/event/37065"
+  },
+  {
+    "id": "sc-auto-37013",
+    "nombre": "INTERNATIONAL IIEXPO EUROPEAN | OSO DURO",
+    "fecha": "2027-02-07",
+    "ciudad": "Zamudio Bizkaia",
+    "recinto": "Zamudio Bizkaia (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37013"
+  },
+  {
+    "id": "sc-auto-36018",
+    "nombre": "LLEIDA CHALLENGE 2027",
+    "fecha": "2027-02-14",
+    "ciudad": "Lleida",
+    "recinto": "Lleida (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/36018"
   },
   {
     "id": "sc-polaris-open-madrid-2027",
@@ -332,149 +185,6 @@
       "No-Gi"
     ],
     "enlace": "https://ajptour.com/en/events/upcoming"
-  },
-  {
-    "id": "torneo-madrid-spring-ibjjf-2027",
-    "nombre": "Madrid Spring International Open IBJJF Championship",
-    "fecha": "2027-03-27",
-    "ciudad": "Madrid",
-    "recinto": "Polideportivo Municipal Gallur",
-    "circuito": "IBJJF",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://ibjjf.com/events/championships"
-  },
-  {
-    "id": "sc-abierto-leon-dbjj-2027",
-    "nombre": "Abierto de León | D-BJJ 2027",
-    "fecha": "2027-04-24",
-    "ciudad": "León",
-    "recinto": "Palacio de los Deportes de León",
-    "circuito": "D-BJJ / Oso Duro",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35370"
-  },
-  {
-    "id": "torneo-barcelona-open-ibjjf-2027",
-    "nombre": "Barcelona International Open IBJJF Championship",
-    "fecha": "2027-05-15",
-    "ciudad": "Barcelona",
-    "recinto": "Complex Esportiu Municipal Mar Bella",
-    "circuito": "IBJJF",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://ibjjf.com/events/championships"
-  },
-  {
-    "id": "sc-grappling-industries-madrid-2027",
-    "nombre": "Grappling Industries Madrid (Round Robin)",
-    "fecha": "2027-05-22",
-    "ciudad": "Madrid",
-    "recinto": "Pabellón Deportivo Madrid",
-    "circuito": "Grappling Industries",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://grapplingindustries.smoothcomp.com/es/event/34939"
-  },
-  {
-    "id": "sc-auto-35755",
-    "nombre": "SANDA FIGHTERS PROMESAS UWS 2026",
-    "fecha": "2026-12-12",
-    "ciudad": "Montemayor (Córdoba)",
-    "recinto": "Montemayor (Córdoba) (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35755"
-  },
-  {
-    "id": "sc-auto-36893",
-    "nombre": "JUDO NADAL 2026",
-    "fecha": "2026-12-19",
-    "ciudad": "Castellón de la Plana",
-    "recinto": "Castellón de la Plana (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/36893"
-  },
-  {
-    "id": "sc-auto-34104",
-    "nombre": "DOJJO OPEN ALTEA",
-    "fecha": "2027-01-09",
-    "ciudad": "Altea",
-    "recinto": "Altea (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://isbjja.smoothcomp.com/es/event/34104"
-  },
-  {
-    "id": "sc-auto-35839",
-    "nombre": "IFK European Championship 2027",
-    "fecha": "2027-02-05",
-    "ciudad": "Santa Susana, Barcelona",
-    "recinto": "Santa Susana, Barcelona (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35839"
-  },
-  {
-    "id": "sc-auto-37065",
-    "nombre": "CIRCUITO CANARIO DE BJJ 2026\\/27 - 4ª Etapa",
-    "fecha": "2027-02-06",
-    "ciudad": "Las Palmas de Gran Canaria",
-    "recinto": "Las Palmas de Gran Canaria (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://circuitocanariobjj.smoothcomp.com/es/event/37065"
-  },
-  {
-    "id": "sc-auto-37013",
-    "nombre": "INTERNATIONAL IIEXPO EUROPEAN | OSO DURO",
-    "fecha": "2027-02-07",
-    "ciudad": "Zamudio Bizkaia",
-    "recinto": "Zamudio Bizkaia (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/37013"
-  },
-  {
-    "id": "sc-auto-36018",
-    "nombre": "LLEIDA CHALLENGE 2027",
-    "fecha": "2027-02-14",
-    "ciudad": "Lleida",
-    "recinto": "Lleida (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/36018"
   },
   {
     "id": "sc-auto-36243",
@@ -529,6 +239,19 @@
     "enlace": "https://spainbjjtour.smoothcomp.com/es/event/36798"
   },
   {
+    "id": "torneo-madrid-spring-ibjjf-2027",
+    "nombre": "Madrid Spring International Open IBJJF Championship",
+    "fecha": "2027-03-27",
+    "ciudad": "Madrid",
+    "recinto": "Polideportivo Municipal Gallur",
+    "circuito": "IBJJF",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://ibjjf.com/events/championships"
+  },
+  {
     "id": "sc-auto-35896",
     "nombre": "TACTICAL SUBMISSION",
     "fecha": "2027-04-10",
@@ -555,6 +278,32 @@
     "enlace": "https://smoothcomp.com/es/event/36666"
   },
   {
+    "id": "sc-abierto-leon-dbjj-2027",
+    "nombre": "Abierto de León | D-BJJ 2027",
+    "fecha": "2027-04-24",
+    "ciudad": "León",
+    "recinto": "Palacio de los Deportes de León",
+    "circuito": "D-BJJ / Oso Duro",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/35370"
+  },
+  {
+    "id": "sc-auto-37200",
+    "nombre": "Apex Ibérica bjj",
+    "fecha": "2027-04-24",
+    "ciudad": "Granada",
+    "recinto": "Granada (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37200"
+  },
+  {
     "id": "sc-auto-36595",
     "nombre": "KIMURA CUP ALICANTE 2027",
     "fecha": "2027-05-02",
@@ -568,16 +317,29 @@
     "enlace": "https://kimuracup.smoothcomp.com/es/event/36595"
   },
   {
-    "id": "sc-auto-28923",
-    "nombre": "WORLD MMA CHAMPIONSHIPS 2027",
-    "fecha": "2027-05-08",
-    "ciudad": "Torrevieja",
-    "recinto": "Torrevieja (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
+    "id": "torneo-barcelona-open-ibjjf-2027",
+    "nombre": "Barcelona International Open IBJJF Championship",
+    "fecha": "2027-05-15",
+    "ciudad": "Barcelona",
+    "recinto": "Complex Esportiu Municipal Mar Bella",
+    "circuito": "IBJJF",
     "modalidades": [
       "Gi",
       "No-Gi"
     ],
-    "enlace": "https://smoothcomp.com/es/event/28923"
+    "enlace": "https://ibjjf.com/events/championships"
+  },
+  {
+    "id": "sc-grappling-industries-madrid-2027",
+    "nombre": "Grappling Industries Madrid (Round Robin)",
+    "fecha": "2027-05-22",
+    "ciudad": "Madrid",
+    "recinto": "Pabellón Deportivo Madrid",
+    "circuito": "Grappling Industries",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://grapplingindustries.smoothcomp.com/es/event/34939"
   }
 ]
