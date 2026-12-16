@@ -1,0 +1,48 @@
+name: Generar Placas Ciudades IG
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'academias.json'
+      - 'generar_ciudades.py'
+      - 'generar_placas_ciudades.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build-placas-ciudades:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias y fuentes
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install pillow
+
+      - name: Generar placas verticales (1080x1920)
+        run: python generar_placas_ciudades.py
+
+      - name: Guardar y subir placas a redes/ciudades/
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add redes/ciudades/
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualiza placas de ciudades para Instagram (@jiu_jitsu.es)"
+            git push
+          else
+            echo "Sin cambios nuevos en las placas de ciudades."
+          fi
