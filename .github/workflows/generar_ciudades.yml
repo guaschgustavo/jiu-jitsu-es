@@ -1,0 +1,40 @@
+name: Generar Ciudades y Sitemap
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'generar_ciudades.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ciudades:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar generar_ciudades.py
+        run: python generar_ciudades.py
+
+      - name: Guardar y subir ciudades y sitemap.xml
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualiza páginas SEO de ciudades y sitemap.xml"
+            git push
+          else
+            echo "Sin cambios nuevos para publicar."
+          fi
