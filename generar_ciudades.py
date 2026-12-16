@@ -7,8 +7,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "madrid",
         "nombre": "Madrid",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Madrid | Mapa y Clases",
-        "descripcion": "Encuentra dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en Madrid y alrededores. Mapa interactivo, academias verificadas, horarios y próximos torneos.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Madrid | Mapa y Horarios",
+        "descripcion": "Explora las academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Madrid por zona. Compara horarios, entrenamientos Gi y No-Gi y pide tu clase de prueba.",
         "lat": 40.4168,
         "lng": -3.7038,
         "zoom": 11,
@@ -18,8 +18,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "barcelona",
         "nombre": "Barcelona",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Barcelona | Mapa y Clases",
-        "descripcion": "Directorio oficial de academias de BJJ y Grappling en Barcelona, Badalona, Sabadell y Terrassa. Consulta el mapa, profesores y calendario de torneos.",
+        "titulo": "Academias de BJJ en Barcelona | Jiu-Jitsu, Mapa y Clases",
+        "descripcion": "Guía de academias de Brazilian Jiu-Jitsu (BJJ) y Grappling en Barcelona, Badalona, Sabadell y Terrassa. Mapa, horarios, open mats y clase de prueba.",
         "lat": 41.3874,
         "lng": 2.1686,
         "zoom": 11,
@@ -29,8 +29,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "valencia",
         "nombre": "Valencia",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Valencia | Mapa y Clases",
-        "descripcion": "Descubre las mejores escuelas de Jiu-Jitsu Brasileño (Gi y No-Gi) en Valencia. Mapa interactivo, clases de prueba gratis y torneos en la Comunidad Valenciana.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Valencia | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Valencia. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 39.4699,
         "lng": -0.3763,
         "zoom": 12,
@@ -40,8 +40,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "sevilla",
         "nombre": "Sevilla",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Sevilla | Mapa y Clases",
-        "descripcion": "Dónde entrenar Jiu-Jitsu Brasileño y Grappling en Sevilla. Listado de academias verificadas, mapa interactivo y próximas competiciones en Andalucía.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Sevilla | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Sevilla. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 37.3891,
         "lng": -5.9845,
         "zoom": 12,
@@ -51,8 +51,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "malaga",
         "nombre": "Málaga",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Málaga | Mapa y Clases",
-        "descripcion": "Directorio de academias de BJJ en Málaga, Marbella, Torremolinos y Fuengirola. Encuentra clases de Gi, No-Gi, MMA y competición cerca de ti.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Málaga | Mapa y Clases",
+        "descripcion": "Encuentra academias de Jiu-Jitsu Brasileño (BJJ) en Málaga, Marbella y Fuengirola. Mapa actualizado, horarios para principiantes y clase de prueba.",
         "lat": 36.7213,
         "lng": -4.4214,
         "zoom": 10,
@@ -62,8 +62,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "zaragoza",
         "nombre": "Zaragoza",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Zaragoza | Mapa y Clases",
-        "descripcion": "Encuentra dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en Zaragoza. Mapa interactivo, academias verificadas, horarios y próximos torneos en Aragón.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Zaragoza | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Zaragoza. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 41.6488,
         "lng": -0.8891,
         "zoom": 12,
@@ -73,8 +73,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "bilbao",
         "nombre": "Bilbao",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Bilbao | Mapa y Clases",
-        "descripcion": "Directorio de academias de BJJ y Grappling en Bilbao, Barakaldo y Getxo. Consulta el mapa interactivo, clases de Gi y No-Gi y torneos en el País Vasco.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Bilbao | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Bilbao, Barakaldo y Getxo. Ubicaciones en el mapa, horarios y clase de prueba.",
         "lat": 43.2630,
         "lng": -2.9350,
         "zoom": 11,
@@ -84,8 +84,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "alicante",
         "nombre": "Alicante",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Alicante | Mapa y Clases",
-        "descripcion": "Descubre las mejores escuelas de Jiu-Jitsu Brasileño en Alicante, Elche y Benidorm. Mapa interactivo, clases de prueba y competiciones en la Costa Blanca.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Alicante | Mapa y Clases",
+        "descripcion": "Descubre las escuelas de Jiu-Jitsu Brasileño (BJJ) en Alicante, Elche y Benidorm. Mapa interactivo, horarios Gi/No-Gi y clase de prueba.",
         "lat": 38.3452,
         "lng": -0.4810,
         "zoom": 10,
@@ -95,8 +95,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "murcia",
         "nombre": "Murcia",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Murcia | Mapa y Clases",
-        "descripcion": "Dónde entrenar Jiu-Jitsu Brasileño (Gi y No-Gi) en Murcia y Cartagena. Listado de academias verificadas, ubicación exacta y torneos de BJJ.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Murcia | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Murcia y Cartagena. Ubicaciones en el mapa, horarios y pide tu clase de prueba.",
         "lat": 37.9922,
         "lng": -1.1307,
         "zoom": 11,
@@ -106,8 +106,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "mallorca",
         "nombre": "Mallorca",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Mallorca | Mapa y Clases",
-        "descripcion": "Directorio oficial de academias de BJJ y Grappling en Palma de Mallorca e Islas Baleares. Mapa interactivo, horarios y clases de prueba.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Mallorca | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Palma de Mallorca. Ubicaciones en el mapa, horarios, open mats y clase de prueba.",
         "lat": 39.5696,
         "lng": 2.6502,
         "zoom": 10,
@@ -117,8 +117,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "granada",
         "nombre": "Granada",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Granada | Mapa y Clases",
-        "descripcion": "Encuentra dónde entrenar Jiu-Jitsu Brasileño y Grappling en Granada. Mapa de academias verificadas, contacto directo y torneos en Andalucía.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Granada | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Granada. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 37.1773,
         "lng": -3.5986,
         "zoom": 12,
@@ -128,8 +128,8 @@ CIUDADES_TOP_5 = [
     {
         "slug": "salamanca",
         "nombre": "Salamanca",
-        "titulo": "Academias de Jiu-Jitsu Brasileño (BJJ) en Salamanca | Mapa y Clases",
-        "descripcion": "Dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en Salamanca. Consulta el mapa interactivo, escuelas verificadas y clases para principiantes.",
+        "titulo": "Academias de BJJ y Jiu-Jitsu en Salamanca | Mapa y Clases",
+        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Salamanca. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 40.9701,
         "lng": -5.6635,
         "zoom": 12,
@@ -273,6 +273,13 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
   <title>{html.escape(cfg["titulo"])}</title>
   <meta name="description" content="{html.escape(cfg["descripcion"])}">
   <link rel="canonical" href="{url_canonica}">
+  <!-- Open Graph / WhatsApp / Instagram Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="JIU-JITSU.ES">
+  <meta property="og:title" content="{html.escape(cfg["titulo"])}">
+  <meta property="og:description" content="{html.escape(cfg["descripcion"])}">
+  <meta property="og:url" content="{url_canonica}">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -393,7 +400,7 @@ def main():
         print(f"✅ Generado /{cfg['slug']}/index.html ({len(ac_ciudad)} academias, {len(to_ciudad)} torneos)")
 
     actualizar_sitemap()
-    print("✅ sitemap.xml actualizado con las 5 ciudades principales.")
+    print(f"✅ sitemap.xml actualizado con las {len(CIUDADES_TOP_5)} ciudades.")
 
 if __name__ == "__main__":
     main()
