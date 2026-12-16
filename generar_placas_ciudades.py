@@ -76,7 +76,7 @@ def generar_historia_1(cfg):
 
     dibujar_header(d, W, f"{nombre_mayus}  ·  ESPAÑA")
 
-    d.text((W // 2, 500), "¿ENTRENÁS BJJ", font=fnt(FONT_BOLD, 82), fill=WHITE, anchor="mm")
+    d.text((W // 2, 500), "¿ENTRENAS BJJ", font=fnt(FONT_BOLD, 82), fill=WHITE, anchor="mm")
     d.text((W // 2, 595), "O GRAPPLING", font=fnt(FONT_BOLD, 82), fill=WHITE, anchor="mm")
     d.text((W // 2, 690), f"EN {nombre_mayus}?", font=fnt(FONT_BOLD, 84), fill=AMBER_LIGHT, anchor="mm")
 
@@ -138,7 +138,7 @@ def generar_historia_3(cfg):
     beneficios = [
         ("1. Alta 100% gratuita", "Tu escuela visible en el mapa nacional de España."),
         ("2. Contacto sin intermediarios", "Botón directo a tu WhatsApp, Instagram y web."),
-        ("3. Alumnos cerca de tu tatami", "Recibí consultas de clase de prueba cada semana."),
+        ("3. Alumnos cerca de tu tatami", "Recibe consultas de clase de prueba cada semana."),
     ]
     by = 735
     for titulo_b, desc_b in beneficios:
@@ -148,7 +148,7 @@ def generar_historia_3(cfg):
         by += 135
 
     # Zona libre (y: 1200 a 1420) para sticker ENLACE (jiu-jitsu.es)
-    dibujar_footer(d, W, H, "O escribinos por DM a @jiu_jitsu.es")
+    dibujar_footer(d, W, H, "O escríbenos por DM a @jiu_jitsu.es")
     return img
 
 def main():
