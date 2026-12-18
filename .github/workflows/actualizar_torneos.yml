@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '0 6 * * 1'  # Lunes 06:00 UTC (actualiza Smoothcomp, web y placas)
     - cron: '0 6 * * 4'  # Jueves 06:00 UTC (refresca placas vie-dom antes de Make)
+    - cron: '0 6 * * 6'  # Sábado 06:00 UTC (refresca placas sáb-dom antes de Make)
   workflow_dispatch:
 
 permissions:
@@ -32,7 +33,7 @@ jobs:
       - name: Generar páginas SEO por ciudad
         run: python generar_ciudades.py
 
-      - name: Generar placas de torneos (viernes a domingo)
+      - name: Generar placas de torneos (fin de semana)
         run: python generar_placas_torneos.py
 
       - name: Guardar cambios en torneos.json, index.html y placas
