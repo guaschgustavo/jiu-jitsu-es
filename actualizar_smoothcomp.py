@@ -32,8 +32,20 @@ PALABRAS_BJJ = (
 
 PALABRAS_EXCLUIDAS = (
     "judo", "sanda", "mma", "kickboxing", "kick boxing",
-    "muay thai", "muaythai", "boxeo", "boxing", "karate", "taekwondo"
+    "muay thai", "muaythai", "boxeo", "boxing", "karate", "kyokushin",
+    "shotokan", "kata", "kumite", "ifk", "taekwondo",
+    "wushu", "unionwushu", "duan bing", "duanbing", "tuishou",
+    "kung fu", "kungfu", "tai chi", "taichi", "sambo",
+    "kempo", "kenpo", "aikido", "hapkido", "krav maga",
+    "savate", "capoeira", "sumo", "pencak", "silat",
+    "wrestling", "lucha libre", "lucha olimpica", "grecorromana",
 )
+
+# IDs puntuales de Smoothcomp excluidos manualmente (eventos que no son BJJ)
+IDS_EXCLUIDOS = {
+    "37321",  # Campeonato Nacional Duan Bing y Tuishou Unionwushu® 2027 (wushu)
+    "35839",  # IFK European Championship 2027 (karate kyokushin)
+}
 
 STOPWORDS_NOMBRE = {
     "de", "del", "la", "las", "el", "los", "y", "e", "en", "a", "al",
@@ -114,9 +126,11 @@ def coincide_evento(ev_a, ev_b):
 
 def es_evento_bjj_grappling(nombre, circuito=""):
     texto = f"{nombre or ''} {circuito or ''}".lower()
-    if any(p in texto for p in PALABRAS_BJJ):
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    if any(re.search(rf"\b{re.escape(p)}\b", texto) for p in PALABRAS_BJJ):
         return True
-    if any(p in texto for p in PALABRAS_EXCLUIDAS):
+    if any(re.search(rf"\b{re.escape(p)}\b", texto) for p in PALABRAS_EXCLUIDAS):
         return False
     return True
 
@@ -150,10 +164,12 @@ TORNEOS_BASE = [
     {"id": "sc-cataluna-bjj-cup-2027", "nombre": "Cataluña BJJ Cup Gi & No-Gi 2027 (Spain BJJ Tour)", "fecha": "2027-01-09", "ciudad": "Castelldefels (Barcelona)", "recinto": "Poliesportiu Municipal Can Vinader (FIJJD)", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34442"},
     {"id": "sc-euskadi-bjj-cup-2027", "nombre": "Euskadi BJJ Cup Gi & No-Gi 2027 (Spain BJJ Tour)", "fecha": "2027-01-30", "ciudad": "Legutio (Álava - Euskadi)", "recinto": "Polideportivo Municipal de Legutio (FIJJD)", "circuito": "AEBJJ / FIJJD", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://spainbjjtour.smoothcomp.com/es/event/35049"},
     {"id": "sc-kimura-cup-madrid-2027", "nombre": "Kimura Cup Madrid 2027", "fecha": "2027-01-31", "ciudad": "Arganda del Rey (Madrid)", "recinto": "Ciudad Deportiva Príncipe Felipe (Arganda del Rey)", "circuito": "Kimura Cup", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://kimuracup.smoothcomp.com/es/event/35753"},
+    {"id": "sc-auto-36018", "nombre": "Lleida Challenge 2027", "fecha": "2027-02-14", "ciudad": "Lleida", "recinto": "Pavelló Municipal Els Magraners", "circuito": "Challenge Series / Smoothcomp", "modalidades": ["Gi", "No-Gi", "Kids"], "enlace": "https://smoothcomp.com/es/event/36018"},
     {"id": "sc-polaris-open-madrid-2027", "nombre": "Polaris Open Spain - Madrid", "fecha": "2027-02-20", "ciudad": "Madrid", "recinto": "Centro Deportivo Amorós, Madrid", "circuito": "Polaris / Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://polaris.smoothcomp.com/es/event/36137"},
     {"id": "sc-auto-36243", "nombre": "Open Villanueva del Río Segura", "fecha": "2027-02-20", "ciudad": "Villanueva del Río Segura (Murcia)", "recinto": "Pabellón Municipal Villanueva del Río Segura", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/36243"},
     {"id": "torneo-spain-national-ajp-2027", "nombre": "AJP Tour Spain National Jiu-Jitsu Pro", "fecha": "2027-02-20", "ciudad": "Valencia", "recinto": "Velódromo Luis Puig", "circuito": "AJP Tour", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ajptour.com/en/events/upcoming"},
     {"id": "torneo-madrid-spring-ibjjf-2027", "nombre": "Madrid Spring International Open IBJJF Championship", "fecha": "2027-03-27", "ciudad": "Madrid", "recinto": "Polideportivo Municipal Gallur", "circuito": "IBJJF", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ibjjf.com/events/championships"},
+    {"id": "sc-auto-36666", "nombre": "Yamato Championship", "fecha": "2027-04-10", "ciudad": "Barcelona", "recinto": "Pabellón Olímpico de la Mina", "circuito": "Smoothcomp", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/36666"},
     {"id": "sc-abierto-leon-dbjj-2027", "nombre": "Abierto de León | D-BJJ 2027", "fecha": "2027-04-24", "ciudad": "León", "recinto": "Palacio de los Deportes de León", "circuito": "D-BJJ / Oso Duro", "modalidades": ["Gi", "No-Gi"], "enlace": "https://smoothcomp.com/es/event/35370"},
     {"id": "torneo-barcelona-open-ibjjf-2027", "nombre": "Barcelona International Open IBJJF Championship", "fecha": "2027-05-15", "ciudad": "Barcelona", "recinto": "Complex Esportiu Municipal Mar Bella", "circuito": "IBJJF", "modalidades": ["Gi", "No-Gi"], "enlace": "https://ibjjf.com/events/championships"},
     {"id": "sc-grappling-industries-madrid-2027", "nombre": "Grappling Industries Madrid (Round Robin)", "fecha": "2027-05-22", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Madrid", "circuito": "Grappling Industries", "modalidades": ["Gi", "No-Gi"], "enlace": "https://grapplingindustries.smoothcomp.com/es/event/34939"},
@@ -195,7 +211,7 @@ def descubrir_eventos_smoothcomp_espana():
             titulo_raw = match.group(2).encode("utf-8").decode("unicode_escape", errors="ignore")
             titulo = limpiar_texto(titulo_raw)
 
-            if not es_evento_bjj_grappling(titulo, "Smoothcomp"):
+            if ev_id in IDS_EXCLUIDOS or not es_evento_bjj_grappling(titulo, "Smoothcomp"):
                 continue
 
             url_m = re.search(r'"url"\s*:\s*"([^"]+)"', bloque)
@@ -216,7 +232,7 @@ def descubrir_eventos_smoothcomp_espana():
                 "nombre": titulo,
                 "fecha": fecha_iso,
                 "ciudad": ciudad,
-                "recinto": f"{ciudad} (Smoothcomp Oficial)",
+                "recinto": "Sede en Smoothcomp Oficial",
                 "circuito": "Smoothcomp",
                 "modalidades": ["Gi", "No-Gi"],
                 "enlace": link,
@@ -240,7 +256,8 @@ def main():
         item["ciudad"] = limpiar_texto(item.get("ciudad"))
         item["recinto"] = limpiar_texto(item.get("recinto"))
 
-        if not es_evento_bjj_grappling(item["nombre"], item.get("circuito")):
+        id_check = extraer_event_id(item.get("enlace"))
+        if (id_check and id_check in IDS_EXCLUIDOS) or not es_evento_bjj_grappling(item["nombre"], item.get("circuito")):
             continue
         if not es_vigente(item.get("fecha"), corte_iso):
             continue
