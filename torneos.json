@@ -68,19 +68,6 @@
     "enlace": "https://spainbjjtour.smoothcomp.com/es/event/35049"
   },
   {
-    "id": "sc-auto-37321",
-    "nombre": "CAMPEONATO NACIONAL DUAN BING Y TUISHOU UNIONWUSHU® 2027",
-    "fecha": "2027-01-30",
-    "ciudad": "Fernan-Nuñez (Córdoba)",
-    "recinto": "Fernan-Nuñez (Córdoba) (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/37321"
-  },
-  {
     "id": "sc-kimura-cup-madrid-2027",
     "nombre": "Kimura Cup Madrid 2027",
     "fecha": "2027-01-31",
@@ -95,24 +82,11 @@
     "enlace": "https://kimuracup.smoothcomp.com/es/event/35753"
   },
   {
-    "id": "sc-auto-35839",
-    "nombre": "IFK European Championship 2027",
-    "fecha": "2027-02-05",
-    "ciudad": "Santa Susana, Barcelona",
-    "recinto": "Santa Susana, Barcelona (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35839"
-  },
-  {
     "id": "sc-auto-37065",
     "nombre": "CIRCUITO CANARIO DE BJJ 2026/27 - 4ª Etapa",
     "fecha": "2027-02-06",
     "ciudad": "Las Palmas de Gran Canaria",
-    "recinto": "Las Palmas de Gran Canaria (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -125,7 +99,7 @@
     "nombre": "INTERNATIONAL IIEXPO EUROPEAN | OSO DURO",
     "fecha": "2027-02-07",
     "ciudad": "Zamudio Bizkaia",
-    "recinto": "Zamudio Bizkaia (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -135,14 +109,15 @@
   },
   {
     "id": "sc-auto-36018",
-    "nombre": "LLEIDA CHALLENGE 2027",
+    "nombre": "Lleida Challenge 2027",
     "fecha": "2027-02-14",
     "ciudad": "Lleida",
-    "recinto": "Lleida (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
+    "recinto": "Pavelló Municipal Els Magraners",
+    "circuito": "Challenge Series / Smoothcomp",
     "modalidades": [
       "Gi",
-      "No-Gi"
+      "No-Gi",
+      "Kids"
     ],
     "enlace": "https://smoothcomp.com/es/event/36018"
   },
@@ -190,7 +165,7 @@
     "nombre": "KIMURA CUP SALOU 2027",
     "fecha": "2027-02-27",
     "ciudad": "Salou - Tarragona",
-    "recinto": "Salou - Tarragona (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -203,7 +178,7 @@
     "nombre": "XVIII CAMPEONATO DE ESPAÑA 2027",
     "fecha": "2027-02-28",
     "ciudad": "Guadalajara",
-    "recinto": "Guadalajara (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -216,7 +191,7 @@
     "nombre": "CASTILLA Y LEÓN BJJ CUP GI & NO-GI 2027",
     "fecha": "2027-03-13",
     "ciudad": "León",
-    "recinto": "León (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -242,7 +217,7 @@
     "nombre": "OPEN ARCHENA BJJ",
     "fecha": "2027-04-03",
     "ciudad": "Archena, Murcia",
-    "recinto": "Archena, Murcia (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -251,30 +226,30 @@
     "enlace": "https://smoothcomp.com/es/event/36501"
   },
   {
-    "id": "sc-auto-35896",
-    "nombre": "TACTICAL SUBMISSION",
-    "fecha": "2027-04-10",
-    "ciudad": "Llinars del Vallès",
-    "recinto": "Llinars del Vallès (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/35896"
-  },
-  {
     "id": "sc-auto-36666",
-    "nombre": "YAMATO CHAMPIONSHIP",
+    "nombre": "Yamato Championship",
     "fecha": "2027-04-10",
     "ciudad": "Barcelona",
-    "recinto": "Barcelona (Smoothcomp Oficial)",
+    "recinto": "Pabellón Olímpico de la Mina",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
       "No-Gi"
     ],
     "enlace": "https://smoothcomp.com/es/event/36666"
+  },
+  {
+    "id": "sc-auto-35896",
+    "nombre": "TACTICAL SUBMISSION",
+    "fecha": "2027-04-10",
+    "ciudad": "Llinars del Vallès",
+    "recinto": "Sede en Smoothcomp Oficial",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/35896"
   },
   {
     "id": "sc-abierto-leon-dbjj-2027",
@@ -294,7 +269,7 @@
     "nombre": "Apex Ibérica bjj",
     "fecha": "2027-04-24",
     "ciudad": "Granada",
-    "recinto": "Granada (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
@@ -307,7 +282,7 @@
     "nombre": "KIMURA CUP ALICANTE 2027",
     "fecha": "2027-05-02",
     "ciudad": "Mutxamel - Alicante",
-    "recinto": "Mutxamel - Alicante (Smoothcomp Oficial)",
+    "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
