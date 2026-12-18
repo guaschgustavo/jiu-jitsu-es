@@ -71,9 +71,14 @@ ROMANO_RE = re.compile(r"^(?:x{1,3}(?:ix|iv|v?i{0,3})|ix|iv|v?i{2,3})$", re.IGNO
 
 TEXTOS_NO_RECINTO = (
     "zona horaria", "time zone", "ver alojamientos", "view accommodations",
-    "mostrar lista", "ubicacion", "location", "alojamiento", "accommodation",
-    "smoothcomp oficial", "spain", "espana", "contacto", "contact",
-    "telefono", "phone", "email", "map", "mapa",
+    "mostrar lista", "show list", "ubicacion", "location", "alojamiento",
+    "accommodation", "smoothcomp oficial", "spain", "espana", "contacto",
+    "contact", "telefono", "phone", "email", "map", "mapa", "buscar", "search",
+    "informacion", "information", "cerrar", "close", "inscribirse", "register",
+    "participantes", "participants", "llaves", "brackets", "combates", "matches",
+    "horario", "schedule", "resultados", "results", "reglamento", "rules",
+    "organizador", "organizer", "compartir", "share", "volver", "back", "menu",
+    "iniciar sesion", "login", "ver mas", "see more", "venue", "sede",
 )
 
 
@@ -200,6 +205,8 @@ def es_recinto_valido(candidato, ciudad=""):
     limpio = limpiar_texto(candidato)
     if len(limpio) < 3 or len(limpio) > 120:
         return False
+    if any(ch in limpio for ch in ("{", "}", "<", ">", ";")):
+        return False
     norm = normalizar_texto(limpio)
     if not norm or "smoothcomp oficial" in limpio.lower():
         return False
@@ -267,23 +274,30 @@ def extraer_recinto_de_jsonld(html_texto, ciudad=""):
     return None
 
 
+def extraer_recinto_de_json_embebido(html_texto, ciudad=""):
+    for clave in ("location_name", "venue_name", "location_title", "venue", "place_name"):
+        for match in re.finditer(rf'"{clave}"\s*:\s*"([^"]+)"', html_texto):
+            cand = limpiar_texto(decodificar_json_str(match.group(1)))
+            if es_recinto_valido(cand, ciudad):
+                return cand
+    return None
+
+
 def extraer_recinto_de_sidebar(html_texto, ciudad=""):
-    # Busca el encabezado "Ubicación" / "Location" del panel lateral de Smoothcomp
+    # Busca el encabezado "Ubicación" / "Location" / "Sede" / "Venue" en distintos tags de Smoothcomp
     patron = re.compile(
-        r'<h[2-5][^>]*>\s*(?:Ubicaci[oó]n|Location)\s*</h[2-5]>(.{0,1200})',
+        r'<(?:h[1-6]|div|p|strong|dt|th|span)[^>]*>\s*(?:Ubicaci[oó]n|Location|Venue|Sede)\s*</(?:h[1-6]|div|p|strong|dt|th|span)>(.{0,1500})',
         flags=re.DOTALL | re.IGNORECASE,
     )
-    match = patron.search(html_texto)
-    if not match:
-        return None
-    fragmento = match.group(1)
-    fragmento = re.sub(r"<(?:script|style)[^>]*>.*?</(?:script|style)>", " ", fragmento, flags=re.DOTALL | re.IGNORECASE)
-    fragmento = re.sub(r"<(?:br|/p|/div|/li|/a)[^>]*>", "\n", fragmento, flags=re.IGNORECASE)
-    fragmento = re.sub(r"<[^>]+>", " ", fragmento)
-    for linea in fragmento.splitlines():
-        cand = limpiar_texto(linea)
-        if es_recinto_valido(cand, ciudad):
-            return cand
+    for match in patron.finditer(html_texto):
+        fragmento = match.group(1)
+        fragmento = re.sub(r"<(?:script|style)[^>]*>.*?</(?:script|style)>", " ", fragmento, flags=re.DOTALL | re.IGNORECASE)
+        fragmento = re.sub(r"<(?:br|/p|/div|/li|/a|/dd|/td)[^>]*>", "\n", fragmento, flags=re.IGNORECASE)
+        fragmento = re.sub(r"<[^>]+>", " ", fragmento)
+        for linea in fragmento.splitlines():
+            cand = limpiar_texto(linea)
+            if es_recinto_valido(cand, ciudad):
+                return cand
     return None
 
 
@@ -301,9 +315,18 @@ def obtener_recinto_evento(link, bloque_json="", ciudad="", ev_id=None, cache_re
         try:
             r = requests.get(link, headers=HEADERS, timeout=12)
             if r.status_code == 200:
-                rec = extraer_recinto_de_jsonld(r.text, ciudad) or extraer_recinto_de_sidebar(r.text, ciudad)
+                rec = (
+                    extraer_recinto_de_jsonld(r.text, ciudad)
+                    or extraer_recinto_de_json_embebido(r.text, ciudad)
+                    or extraer_recinto_de_sidebar(r.text, ciudad)
+                )
                 if rec:
+                    print(f"Sede OK [{ev_id}]: {rec}")
                     return rec
+                tiene_ubic = bool(re.search(r"ubicaci[oó]n|location|ld\+json", r.text, flags=re.IGNORECASE))
+                print(f"Sede no detectada [{ev_id}] (HTTP 200, len={len(r.text)}, hints={tiene_ubic}): {link}")
+            else:
+                print(f"Sede bloqueada/error [{ev_id}] (HTTP {r.status_code}): {link}")
         except Exception as e:
             print(f"Aviso al leer sede de {link}: {e}")
 

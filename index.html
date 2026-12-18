@@ -518,7 +518,7 @@
 
         async function cargarTorneos() {
             try {
-                const res = await fetch('./torneos.json');
+                const res = await fetch(`./torneos.json?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error('Usando fallback torneos');
                 torneosData = await res.json();
             } catch(e) {
@@ -556,7 +556,7 @@
                     if (!filtroCircuitoActual) return true;
                     if (filtroCircuitoActual === 'ADCC') {
                         const c = t.circuito.toUpperCase();
-                        return c.includes('ADCC') || c.includes('AEBJJ') || c.includes('KIMURA') || c.includes('D-BJJ') || c.includes('SMOOTHCOMP') || c.includes('POLARIS') || c.includes('GRAPPLING');
+                        return c.includes('ADCC') || c.includes('AEBJJ') || c.includes('KIMURA') || c.includes('D-BJJ') || c.includes('SMOOTHCOMP') || c.includes('POLARIS') || c.includes('GRAPPLING') || c.includes('CHALLENGE');
                     }
                     return t.circuito.toUpperCase().includes(filtroCircuitoActual.toUpperCase());
                 })
@@ -916,6 +916,9 @@
                 const urlEvento = (typeof obtenerEnlaceDirectoTorneo === 'function')
                     ? obtenerEnlaceDirectoTorneo(t)
                     : (t.enlace || "https://jiu-jitsu.es/#torneos");
+                const recintoLimpio = (t.recinto && !/smoothcomp oficial/i.test(t.recinto))
+                    ? t.recinto
+                    : t.ciudad;
 
                 return {
                     "@context": "https://schema.org",
@@ -931,10 +934,10 @@
                     "url": urlEvento,
                     "location": {
                         "@type": "Place",
-                        "name": t.recinto || t.ciudad,
+                        "name": recintoLimpio,
                         "address": {
                             "@type": "PostalAddress",
-                            "streetAddress": t.recinto || t.ciudad,
+                            "streetAddress": recintoLimpio,
                             "addressLocality": t.ciudad,
                             "addressCountry": "ES"
                         }
