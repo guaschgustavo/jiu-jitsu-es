@@ -27,8 +27,8 @@
     "enlace": "https://gsl-spain.smoothcomp.com/es/event/33821"
   },
   {
-    "id": "sc-dojjo-open-altea-2027",
-    "nombre": "Dojjo Open Challenge Altea",
+    "id": "sc-auto-34104",
+    "nombre": "Dojjo Open Altea",
     "fecha": "2027-01-09",
     "ciudad": "Altea (Alicante)",
     "recinto": "Palau dels Esports Vila d'Altea",
@@ -37,7 +37,7 @@
       "Gi",
       "No-Gi"
     ],
-    "enlace": "https://smoothcomp.com/es/events/upcoming?search=Dojjo+Open+Challenge+Altea&countries=ES"
+    "enlace": "https://isbjja.smoothcomp.com/es/event/34104"
   },
   {
     "id": "sc-cataluna-bjj-cup-2027",
@@ -52,19 +52,6 @@
       "Kids"
     ],
     "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34442"
-  },
-  {
-    "id": "sc-auto-34104",
-    "nombre": "DOJJO OPEN ALTEA",
-    "fecha": "2027-01-09",
-    "ciudad": "Altea",
-    "recinto": "Altea (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://isbjja.smoothcomp.com/es/event/34104"
   },
   {
     "id": "sc-euskadi-bjj-cup-2027",
@@ -173,18 +160,17 @@
     "enlace": "https://polaris.smoothcomp.com/es/event/36137"
   },
   {
-    "id": "sc-open-villanueva-rio-segura-2027",
-    "nombre": "Open de Villanueva del Río Segura (Liga BJJ)",
+    "id": "sc-auto-36243",
+    "nombre": "Open Villanueva del Río Segura",
     "fecha": "2027-02-20",
     "ciudad": "Villanueva del Río Segura (Murcia)",
     "recinto": "Pabellón Municipal Villanueva del Río Segura",
     "circuito": "Smoothcomp",
     "modalidades": [
       "Gi",
-      "No-Gi",
-      "Kids"
+      "No-Gi"
     ],
-    "enlace": "https://smoothcomp.com/es/events/upcoming?search=Villanueva+del+Rio+Segura&countries=ES"
+    "enlace": "https://smoothcomp.com/es/event/36243"
   },
   {
     "id": "torneo-spain-national-ajp-2027",
@@ -198,19 +184,6 @@
       "No-Gi"
     ],
     "enlace": "https://ajptour.com/en/events/upcoming"
-  },
-  {
-    "id": "sc-auto-36243",
-    "nombre": "OPEN VILLANUEVA DEL RIO SEGURA",
-    "fecha": "2027-02-20",
-    "ciudad": "Murcia",
-    "recinto": "Murcia (Smoothcomp Oficial)",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://smoothcomp.com/es/event/36243"
   },
   {
     "id": "sc-auto-36550",
