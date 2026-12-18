@@ -81,6 +81,19 @@
     "enlace": "https://spainbjjtour.smoothcomp.com/es/event/35049"
   },
   {
+    "id": "sc-auto-37321",
+    "nombre": "CAMPEONATO NACIONAL DUAN BING Y TUISHOU UNIONWUSHU® 2027",
+    "fecha": "2027-01-30",
+    "ciudad": "Fernan-Nuñez (Córdoba)",
+    "recinto": "Fernan-Nuñez (Córdoba) (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37321"
+  },
+  {
     "id": "sc-kimura-cup-madrid-2027",
     "nombre": "Kimura Cup Madrid 2027",
     "fecha": "2027-01-31",
@@ -250,6 +263,19 @@
       "No-Gi"
     ],
     "enlace": "https://ibjjf.com/events/championships"
+  },
+  {
+    "id": "sc-auto-36501",
+    "nombre": "OPEN ARCHENA BJJ",
+    "fecha": "2027-04-03",
+    "ciudad": "Archena, Murcia",
+    "recinto": "Archena, Murcia (Smoothcomp Oficial)",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/36501"
   },
   {
     "id": "sc-auto-35896",
