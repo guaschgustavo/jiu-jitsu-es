@@ -3,22 +3,14 @@ import html as html_lib
 import json
 import os
 import re
-import time
 import unicodedata
 import urllib.parse
 import requests
-
-try:
-    from playwright.sync_api import sync_playwright
-except ImportError:
-    sync_playwright = None
 
 ARCHIVO_JSON = "torneos.json"
 ARCHIVO_HTML = "index.html"
 DIAS_GRACIA_PASADOS = 1
 RECINTO_FALLBACK = "Sede en Smoothcomp Oficial"
-MAX_BLOQUEOS_SEGUIDOS = 2
-PAUSA_PLAYWRIGHT_SEG = 0.8
 
 HEADERS = {
     "User-Agent": (
@@ -83,13 +75,7 @@ TEXTOS_NO_RECINTO = (
     "accommodation", "smoothcomp oficial", "spain", "espana", "contacto",
     "contact", "telefono", "phone", "email", "map", "mapa", "buscar", "search",
     "informacion", "information", "cerrar", "close", "inscribirse", "register",
-    "participantes", "participants", "llaves", "brackets", "combates", "matches",
-    "horario", "schedule", "resultados", "results", "reglamento", "rules",
-    "organizador", "organizer", "compartir", "share", "volver", "back", "menu",
-    "iniciar sesion", "login", "ver mas", "see more", "venue", "sede",
-    "ver mapa", "abrir en google maps", "open in google maps", "como llegar",
-    "directions", "europe madrid", "atlantic canary", "just a moment",
-    "attention required", "access denied", "cloudflare",
+    "venue", "sede",
 )
 
 
@@ -247,7 +233,7 @@ def es_recinto_valido(candidato, ciudad=""):
 
 
 def cargar_cache_recintos():
-    """Conserva recintos reales ya guardados en torneos.json para evitar re-consultas innecesarias."""
+    """Conserva recintos reales ya guardados en torneos.json."""
     cache = {}
     if not os.path.exists(ARCHIVO_JSON):
         return cache
@@ -274,196 +260,6 @@ def extraer_recinto_de_bloque_listado(bloque_json, ciudad=""):
             if es_recinto_valido(cand, ciudad):
                 return cand
     return None
-
-
-def extraer_recinto_de_jsonld(html_texto, ciudad=""):
-    for match in re.finditer(
-        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-        html_texto,
-        flags=re.DOTALL | re.IGNORECASE,
-    ):
-        crudo = match.group(1).strip()
-        if not crudo:
-            continue
-        try:
-            data = json.loads(crudo)
-        except Exception:
-            continue
-
-        nodos = []
-        if isinstance(data, list):
-            nodos.extend(data)
-        elif isinstance(data, dict):
-            if isinstance(data.get("@graph"), list):
-                nodos.extend(data["@graph"])
-            nodos.append(data)
-
-        for nodo in nodos:
-            if not isinstance(nodo, dict):
-                continue
-            loc = nodo.get("location")
-            if isinstance(loc, dict):
-                nombre = loc.get("name")
-                if es_recinto_valido(nombre, ciudad):
-                    return limpiar_texto(nombre)
-    return None
-
-
-def extraer_recinto_de_json_embebido(html_texto, ciudad=""):
-    for clave in ("location_name", "venue_name", "location_title", "venue", "place_name"):
-        for match in re.finditer(rf'"{clave}"\s*:\s*"([^"]+)"', html_texto):
-            cand = limpiar_texto(decodificar_json_str(match.group(1)))
-            if es_recinto_valido(cand, ciudad):
-                return cand
-    return None
-
-
-def extraer_recinto_de_sidebar(html_texto, ciudad=""):
-    patron = re.compile(
-        r'<(?:h[1-6]|div|p|strong|dt|th|span)[^>]*>\s*(?:Ubicaci[oó]n|Location|Venue|Sede)\s*</(?:h[1-6]|div|p|strong|dt|th|span)>(.{0,1500})',
-        flags=re.DOTALL | re.IGNORECASE,
-    )
-    for match in patron.finditer(html_texto):
-        fragmento = match.group(1)
-        fragmento = re.sub(r"<(?:script|style)[^>]*>.*?</(?:script|style)>", " ", fragmento, flags=re.DOTALL | re.IGNORECASE)
-        fragmento = re.sub(r"<(?:br|/p|/div|/li|/a|/dd|/td)[^>]*>", "\n", fragmento, flags=re.IGNORECASE)
-        fragmento = re.sub(r"<[^>]+>", " ", fragmento)
-        for linea in fragmento.splitlines():
-            cand = limpiar_texto(linea)
-            if es_recinto_valido(cand, ciudad):
-                return cand
-    return None
-
-
-def extraer_lineas_ubicacion_dom(page):
-    """Lee las líneas visibles dentro de la tarjeta 'Ubicación' / 'Location' en el DOM renderizado."""
-    try:
-        return page.evaluate(
-            """() => {
-                const headers = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6,div,p,strong,dt,span'));
-                for (const el of headers) {
-                    const txt = (el.textContent || '').trim().toLowerCase();
-                    if (txt !== 'ubicación' && txt !== 'ubicacion' && txt !== 'location' && txt !== 'venue' && txt !== 'sede') {
-                        continue;
-                    }
-                    const card = el.closest('section, article, .panel, .card, div[class*="panel"], div[class*="card"]') || el.parentElement;
-                    if (!card) continue;
-                    const raw = (card.innerText || card.textContent || '').split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);
-                    const idx = raw.findIndex(s => s.toLowerCase() === txt);
-                    if (idx >= 0 && raw.length > idx + 1) {
-                        return raw.slice(idx + 1, idx + 8);
-                    }
-                }
-                return [];
-            }"""
-        ) or []
-    except Exception:
-        return []
-
-
-def es_pagina_bloqueada(status, titulo_pagina, html_texto):
-    if status in (403, 429, 503):
-        return True
-    t = (titulo_pagina or "").lower()
-    if any(p in t for p in ("just a moment", "attention required", "access denied", "cloudflare")):
-        return True
-    if "cf-browser-verification" in (html_texto or "") or "__cf_chl_" in (html_texto or ""):
-        return True
-    return False
-
-
-def completar_recintos_con_playwright(eventos):
-    """Abre un único Chromium headless para resolver solo las sedes faltantes (no cacheadas ni fijas)."""
-    pendientes = [
-        ev for ev in eventos
-        if ev["event_id"] not in IDS_BASE
-        and ev["recinto"] == RECINTO_FALLBACK
-        and ev.get("enlace")
-    ]
-    if not pendientes:
-        return
-
-    if sync_playwright is None:
-        print("Aviso: Playwright no está instalado; se mantienen las sedes en respaldo.")
-        return
-
-    print(f"Consultando {len(pendientes)} sedes pendientes en Smoothcomp con Playwright...")
-    resueltas = 0
-    bloqueos_seguidos = 0
-
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--no-sandbox",
-                    "--disable-blink-features=AutomationControlled",
-                ],
-            )
-            context = browser.new_context(
-                user_agent=HEADERS["User-Agent"],
-                locale="es-ES",
-                timezone_id="Europe/Madrid",
-                viewport={"width": 1280, "height": 800},
-                extra_http_headers={"Accept-Language": HEADERS["Accept-Language"]},
-            )
-            context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
-            context.route(
-                "**/*",
-                lambda route: route.abort()
-                if route.request.resource_type in ("image", "media", "font")
-                else route.continue_(),
-            )
-            page = context.new_page()
-
-            for i, ev in enumerate(pendientes):
-                ev_id = ev["event_id"]
-                link = ev["enlace"]
-                ciudad = ev["ciudad"]
-                try:
-                    resp = page.goto(link, wait_until="domcontentloaded", timeout=20000)
-                    status = resp.status if resp else 0
-                    page.wait_for_timeout(1200)
-                    titulo_pag = page.title()
-                    html_pag = page.content()
-
-                    if es_pagina_bloqueada(status, titulo_pag, html_pag):
-                        bloqueos_seguidos += 1
-                        print(f"Sede bloqueada Playwright [{ev_id}] (HTTP {status}): {link}")
-                        if bloqueos_seguidos >= MAX_BLOQUEOS_SEGUIDOS:
-                            print("Smoothcomp bloquea consultas desde esta IP; se detiene búsqueda de sedes para no insistir.")
-                            break
-                        continue
-
-                    bloqueos_seguidos = 0
-                    rec = (
-                        extraer_recinto_de_jsonld(html_pag, ciudad)
-                        or extraer_recinto_de_json_embebido(html_pag, ciudad)
-                        or extraer_recinto_de_sidebar(html_pag, ciudad)
-                    )
-                    if not rec:
-                        for linea in extraer_lineas_ubicacion_dom(page):
-                            if es_recinto_valido(linea, ciudad):
-                                rec = limpiar_texto(linea)
-                                break
-
-                    if rec:
-                        ev["recinto"] = rec
-                        resueltas += 1
-                        print(f"Sede OK [{ev_id}]: {rec}")
-                    else:
-                        print(f"Sede no publicada/detectada [{ev_id}] (HTTP {status}): {link}")
-                except Exception as e:
-                    print(f"Aviso Playwright [{ev_id}]: {e}")
-
-                if i < len(pendientes) - 1:
-                    time.sleep(PAUSA_PLAYWRIGHT_SEG)
-
-            browser.close()
-    except Exception as e:
-        print(f"Aviso general en Playwright: {e}")
-
-    print(f"Sedes resueltas con Playwright: {resueltas}/{len(pendientes)}")
 
 
 def url_respaldo_espana(nombre, circuito="Smoothcomp"):
@@ -585,8 +381,6 @@ def descubrir_eventos_smoothcomp_espana(cache_recintos=None):
             })
     except Exception as e:
         print(f"Aviso en escaneo vivo de Smoothcomp: {e}")
-
-    completar_recintos_con_playwright(encontrados)
     return encontrados
 
 
