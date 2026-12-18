@@ -3,14 +3,22 @@ import html as html_lib
 import json
 import os
 import re
+import time
 import unicodedata
 import urllib.parse
 import requests
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
 
 ARCHIVO_JSON = "torneos.json"
 ARCHIVO_HTML = "index.html"
 DIAS_GRACIA_PASADOS = 1
 RECINTO_FALLBACK = "Sede en Smoothcomp Oficial"
+MAX_BLOQUEOS_SEGUIDOS = 2
+PAUSA_PLAYWRIGHT_SEG = 0.8
 
 HEADERS = {
     "User-Agent": (
@@ -79,6 +87,9 @@ TEXTOS_NO_RECINTO = (
     "horario", "schedule", "resultados", "results", "reglamento", "rules",
     "organizador", "organizer", "compartir", "share", "volver", "back", "menu",
     "iniciar sesion", "login", "ver mas", "see more", "venue", "sede",
+    "ver mapa", "abrir en google maps", "open in google maps", "como llegar",
+    "directions", "europe madrid", "atlantic canary", "just a moment",
+    "attention required", "access denied", "cloudflare",
 )
 
 
@@ -201,28 +212,42 @@ def es_evento_bjj_grappling(nombre, circuito=""):
     return True
 
 
+def partes_ciudad_normalizadas(ciudad):
+    partes = set()
+    if not ciudad:
+        return partes
+    norm_full = normalizar_texto(ciudad)
+    if norm_full:
+        partes.update({norm_full, f"{norm_full} spain", f"{norm_full} espana"})
+    for trozo in re.split(r"[,;/\-()]+", str(ciudad)):
+        n = normalizar_texto(trozo)
+        if n:
+            partes.update({n, f"{n} spain", f"{n} espana"})
+    return partes
+
+
 def es_recinto_valido(candidato, ciudad=""):
     limpio = limpiar_texto(candidato)
     if len(limpio) < 3 or len(limpio) > 120:
         return False
     if any(ch in limpio for ch in ("{", "}", "<", ">", ";")):
         return False
+    if not any(ch.isalpha() for ch in limpio):
+        return False
     norm = normalizar_texto(limpio)
     if not norm or "smoothcomp oficial" in limpio.lower():
         return False
     if norm in ("spain", "espana"):
         return False
-    if ciudad:
-        norm_ciudad = normalizar_texto(ciudad)
-        if norm_ciudad and norm in (norm_ciudad, f"{norm_ciudad} spain", f"{norm_ciudad} espana"):
-            return False
+    if norm in partes_ciudad_normalizadas(ciudad):
+        return False
     if any(norm == p or norm.startswith(f"{p} ") for p in TEXTOS_NO_RECINTO):
         return False
     return True
 
 
 def cargar_cache_recintos():
-    """Conserva recintos reales ya guardados en torneos.json como respaldo ante fallos temporales."""
+    """Conserva recintos reales ya guardados en torneos.json para evitar re-consultas innecesarias."""
     cache = {}
     if not os.path.exists(ARCHIVO_JSON):
         return cache
@@ -239,6 +264,16 @@ def cargar_cache_recintos():
     except Exception:
         pass
     return cache
+
+
+def extraer_recinto_de_bloque_listado(bloque_json, ciudad=""):
+    for campo in ("location_name", "venue", "location"):
+        m = re.search(rf'"{campo}"\s*:\s*"([^"]+)"', bloque_json)
+        if m:
+            cand = limpiar_texto(decodificar_json_str(m.group(1)))
+            if es_recinto_valido(cand, ciudad):
+                return cand
+    return None
 
 
 def extraer_recinto_de_jsonld(html_texto, ciudad=""):
@@ -284,7 +319,6 @@ def extraer_recinto_de_json_embebido(html_texto, ciudad=""):
 
 
 def extraer_recinto_de_sidebar(html_texto, ciudad=""):
-    # Busca el encabezado "Ubicación" / "Location" / "Sede" / "Venue" en distintos tags de Smoothcomp
     patron = re.compile(
         r'<(?:h[1-6]|div|p|strong|dt|th|span)[^>]*>\s*(?:Ubicaci[oó]n|Location|Venue|Sede)\s*</(?:h[1-6]|div|p|strong|dt|th|span)>(.{0,1500})',
         flags=re.DOTALL | re.IGNORECASE,
@@ -301,39 +335,135 @@ def extraer_recinto_de_sidebar(html_texto, ciudad=""):
     return None
 
 
-def obtener_recinto_evento(link, bloque_json="", ciudad="", ev_id=None, cache_recintos=None):
-    # 1. Intentar leerlo del propio bloque JSON del listado (sin petición extra)
-    for campo in ("location_name", "venue", "location"):
-        m = re.search(rf'"{campo}"\s*:\s*"([^"]+)"', bloque_json)
-        if m:
-            cand = limpiar_texto(decodificar_json_str(m.group(1)))
-            if es_recinto_valido(cand, ciudad):
-                return cand
+def extraer_lineas_ubicacion_dom(page):
+    """Lee las líneas visibles dentro de la tarjeta 'Ubicación' / 'Location' en el DOM renderizado."""
+    try:
+        return page.evaluate(
+            """() => {
+                const headers = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6,div,p,strong,dt,span'));
+                for (const el of headers) {
+                    const txt = (el.textContent || '').trim().toLowerCase();
+                    if (txt !== 'ubicación' && txt !== 'ubicacion' && txt !== 'location' && txt !== 'venue' && txt !== 'sede') {
+                        continue;
+                    }
+                    const card = el.closest('section, article, .panel, .card, div[class*="panel"], div[class*="card"]') || el.parentElement;
+                    if (!card) continue;
+                    const raw = (card.innerText || card.textContent || '').split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);
+                    const idx = raw.findIndex(s => s.toLowerCase() === txt);
+                    if (idx >= 0 && raw.length > idx + 1) {
+                        return raw.slice(idx + 1, idx + 8);
+                    }
+                }
+                return [];
+            }"""
+        ) or []
+    except Exception:
+        return []
 
-    # 2. Intentar extraerlo de la ficha oficial del evento en Smoothcomp
-    if link:
-        try:
-            r = requests.get(link, headers=HEADERS, timeout=12)
-            if r.status_code == 200:
-                rec = (
-                    extraer_recinto_de_jsonld(r.text, ciudad)
-                    or extraer_recinto_de_json_embebido(r.text, ciudad)
-                    or extraer_recinto_de_sidebar(r.text, ciudad)
-                )
-                if rec:
-                    print(f"Sede OK [{ev_id}]: {rec}")
-                    return rec
-                tiene_ubic = bool(re.search(r"ubicaci[oó]n|location|ld\+json", r.text, flags=re.IGNORECASE))
-                print(f"Sede no detectada [{ev_id}] (HTTP 200, len={len(r.text)}, hints={tiene_ubic}): {link}")
-            else:
-                print(f"Sede bloqueada/error [{ev_id}] (HTTP {r.status_code}): {link}")
-        except Exception as e:
-            print(f"Aviso al leer sede de {link}: {e}")
 
-    # 3. Respaldo: sede real previa en torneos.json o texto genérico limpio
-    if cache_recintos and ev_id and ev_id in cache_recintos:
-        return cache_recintos[ev_id]
-    return RECINTO_FALLBACK
+def es_pagina_bloqueada(status, titulo_pagina, html_texto):
+    if status in (403, 429, 503):
+        return True
+    t = (titulo_pagina or "").lower()
+    if any(p in t for p in ("just a moment", "attention required", "access denied", "cloudflare")):
+        return True
+    if "cf-browser-verification" in (html_texto or "") or "__cf_chl_" in (html_texto or ""):
+        return True
+    return False
+
+
+def completar_recintos_con_playwright(eventos):
+    """Abre un único Chromium headless para resolver solo las sedes faltantes (no cacheadas ni fijas)."""
+    pendientes = [
+        ev for ev in eventos
+        if ev["event_id"] not in IDS_BASE
+        and ev["recinto"] == RECINTO_FALLBACK
+        and ev.get("enlace")
+    ]
+    if not pendientes:
+        return
+
+    if sync_playwright is None:
+        print("Aviso: Playwright no está instalado; se mantienen las sedes en respaldo.")
+        return
+
+    print(f"Consultando {len(pendientes)} sedes pendientes en Smoothcomp con Playwright...")
+    resueltas = 0
+    bloqueos_seguidos = 0
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=[
+                    "--no-sandbox",
+                    "--disable-blink-features=AutomationControlled",
+                ],
+            )
+            context = browser.new_context(
+                user_agent=HEADERS["User-Agent"],
+                locale="es-ES",
+                timezone_id="Europe/Madrid",
+                viewport={"width": 1280, "height": 800},
+                extra_http_headers={"Accept-Language": HEADERS["Accept-Language"]},
+            )
+            context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            context.route(
+                "**/*",
+                lambda route: route.abort()
+                if route.request.resource_type in ("image", "media", "font")
+                else route.continue_(),
+            )
+            page = context.new_page()
+
+            for i, ev in enumerate(pendientes):
+                ev_id = ev["event_id"]
+                link = ev["enlace"]
+                ciudad = ev["ciudad"]
+                try:
+                    resp = page.goto(link, wait_until="domcontentloaded", timeout=20000)
+                    status = resp.status if resp else 0
+                    page.wait_for_timeout(1200)
+                    titulo_pag = page.title()
+                    html_pag = page.content()
+
+                    if es_pagina_bloqueada(status, titulo_pag, html_pag):
+                        bloqueos_seguidos += 1
+                        print(f"Sede bloqueada Playwright [{ev_id}] (HTTP {status}): {link}")
+                        if bloqueos_seguidos >= MAX_BLOQUEOS_SEGUIDOS:
+                            print("Smoothcomp bloquea consultas desde esta IP; se detiene búsqueda de sedes para no insistir.")
+                            break
+                        continue
+
+                    bloqueos_seguidos = 0
+                    rec = (
+                        extraer_recinto_de_jsonld(html_pag, ciudad)
+                        or extraer_recinto_de_json_embebido(html_pag, ciudad)
+                        or extraer_recinto_de_sidebar(html_pag, ciudad)
+                    )
+                    if not rec:
+                        for linea in extraer_lineas_ubicacion_dom(page):
+                            if es_recinto_valido(linea, ciudad):
+                                rec = limpiar_texto(linea)
+                                break
+
+                    if rec:
+                        ev["recinto"] = rec
+                        resueltas += 1
+                        print(f"Sede OK [{ev_id}]: {rec}")
+                    else:
+                        print(f"Sede no publicada/detectada [{ev_id}] (HTTP {status}): {link}")
+                except Exception as e:
+                    print(f"Aviso Playwright [{ev_id}]: {e}")
+
+                if i < len(pendientes) - 1:
+                    time.sleep(PAUSA_PLAYWRIGHT_SEG)
+
+            browser.close()
+    except Exception as e:
+        print(f"Aviso general en Playwright: {e}")
+
+    print(f"Sedes resueltas con Playwright: {resueltas}/{len(pendientes)}")
 
 
 def url_respaldo_espana(nombre, circuito="Smoothcomp"):
@@ -401,6 +531,7 @@ def parsear_fecha_sc(texto_fecha):
 
 def descubrir_eventos_smoothcomp_espana(cache_recintos=None):
     encontrados = []
+    cache_recintos = cache_recintos or {}
     url = "https://smoothcomp.com/es/events/upcoming?countries=ES"
     try:
         r = requests.get(url, headers=HEADERS, timeout=20)
@@ -431,7 +562,11 @@ def descubrir_eventos_smoothcomp_espana(cache_recintos=None):
             if ev_id in IDS_BASE:
                 recinto = RECINTO_FALLBACK
             else:
-                recinto = obtener_recinto_evento(link, bloque, ciudad, ev_id=ev_id, cache_recintos=cache_recintos)
+                recinto = (
+                    extraer_recinto_de_bloque_listado(bloque, ciudad)
+                    or cache_recintos.get(ev_id)
+                    or RECINTO_FALLBACK
+                )
 
             modalidades = ["Gi", "No-Gi"]
             if re.search(r"\bkids\b", titulo, flags=re.IGNORECASE):
@@ -450,6 +585,8 @@ def descubrir_eventos_smoothcomp_espana(cache_recintos=None):
             })
     except Exception as e:
         print(f"Aviso en escaneo vivo de Smoothcomp: {e}")
+
+    completar_recintos_con_playwright(encontrados)
     return encontrados
 
 
