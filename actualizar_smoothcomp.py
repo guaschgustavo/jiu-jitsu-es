@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import html as html_lib
 import json
 import os
 import re
@@ -9,6 +10,7 @@ import requests
 ARCHIVO_JSON = "torneos.json"
 ARCHIVO_HTML = "index.html"
 DIAS_GRACIA_PASADOS = 1
+RECINTO_FALLBACK = "Sede en Smoothcomp Oficial"
 
 HEADERS = {
     "User-Agent": (
@@ -53,13 +55,72 @@ STOPWORDS_NOMBRE = {
     "tour", "championship", "international", "open", "oficial",
 }
 
+MENORES_TITULO = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "a", "al", "con"}
+SIGLAS_UPPER = {
+    "bjj", "adcc", "ibjjf", "ajp", "gsls", "ifk", "uws",
+    "d-bjj", "iiexpo", "mma", "fijjd", "aebjj", "aejjb",
+}
+CAPITALIZACION_EXACTA = {
+    "no-gi": "No-Gi",
+    "nogi": "No-Gi",
+    "gi": "Gi",
+    "kids": "Kids",
+    "jiu-jitsu": "Jiu-Jitsu",
+}
+ROMANO_RE = re.compile(r"^(?:x{1,3}(?:ix|iv|v?i{0,3})|ix|iv|v?i{2,3})$", re.IGNORECASE)
+
+TEXTOS_NO_RECINTO = (
+    "zona horaria", "time zone", "ver alojamientos", "view accommodations",
+    "mostrar lista", "ubicacion", "location", "alojamiento", "accommodation",
+    "smoothcomp oficial", "spain", "espana", "contacto", "contact",
+    "telefono", "phone", "email", "map", "mapa",
+)
+
 
 def limpiar_texto(texto):
     if not texto:
         return ""
-    limpio = str(texto).replace("\\/", "/").strip()
+    limpio = html_lib.unescape(str(texto)).replace("\\/", "/").strip()
     limpio = re.sub(r"\s+", " ", limpio)
     return limpio
+
+
+def decodificar_json_str(valor):
+    if not valor:
+        return ""
+    try:
+        return json.loads(f'"{valor}"')
+    except Exception:
+        return str(valor).encode("utf-8").decode("unicode_escape", errors="ignore")
+
+
+def normalizar_titulo(texto):
+    texto = limpiar_texto(texto)
+    if not texto:
+        return ""
+    letras = [c for c in texto if c.isalpha()]
+    if letras and (sum(1 for c in letras if c.isupper()) / len(letras)) > 0.75:
+        palabras = texto.lower().split()
+        res = []
+        for i, p in enumerate(palabras):
+            m = re.match(r"^([(\[|:,.-]*)(.+?)([)\]|:,.-]*)$", p)
+            pref, nucleo, suf = m.groups() if m else ("", p, "")
+            if nucleo in CAPITALIZACION_EXACTA:
+                res.append(f"{pref}{CAPITALIZACION_EXACTA[nucleo]}{suf}")
+            elif nucleo in SIGLAS_UPPER or (len(nucleo) >= 2 and ROMANO_RE.match(nucleo)):
+                res.append(f"{pref}{nucleo.upper()}{suf}")
+            elif re.fullmatch(r"\d+[ªºa-z]{1,2}", nucleo):
+                res.append(f"{pref}{nucleo}{suf}")
+            elif i > 0 and p in MENORES_TITULO and res[-1] != "|":
+                res.append(p)
+            else:
+                res.append(f"{pref}{nucleo.capitalize()}{suf}")
+        texto = " ".join(res)
+    else:
+        for k, v in (("bjj", "BJJ"), ("ibjjf", "IBJJF"), ("ajp", "AJP"), ("adcc", "ADCC")):
+            texto = re.sub(rf"\b{k}\b", v, texto, flags=re.IGNORECASE)
+        texto = re.sub(r"\bno-gi\b", "No-Gi", texto, flags=re.IGNORECASE)
+    return texto
 
 
 def normalizar_texto(texto):
@@ -135,6 +196,123 @@ def es_evento_bjj_grappling(nombre, circuito=""):
     return True
 
 
+def es_recinto_valido(candidato, ciudad=""):
+    limpio = limpiar_texto(candidato)
+    if len(limpio) < 3 or len(limpio) > 120:
+        return False
+    norm = normalizar_texto(limpio)
+    if not norm or "smoothcomp oficial" in limpio.lower():
+        return False
+    if norm in ("spain", "espana"):
+        return False
+    if ciudad:
+        norm_ciudad = normalizar_texto(ciudad)
+        if norm_ciudad and norm in (norm_ciudad, f"{norm_ciudad} spain", f"{norm_ciudad} espana"):
+            return False
+    if any(norm == p or norm.startswith(f"{p} ") for p in TEXTOS_NO_RECINTO):
+        return False
+    return True
+
+
+def cargar_cache_recintos():
+    """Conserva recintos reales ya guardados en torneos.json como respaldo ante fallos temporales."""
+    cache = {}
+    if not os.path.exists(ARCHIVO_JSON):
+        return cache
+    try:
+        with open(ARCHIVO_JSON, "r", encoding="utf-8") as f:
+            previos = json.load(f)
+        if not isinstance(previos, list):
+            return cache
+        for t in previos:
+            ev_id = extraer_event_id(t.get("enlace"))
+            rec = limpiar_texto(t.get("recinto"))
+            if ev_id and es_recinto_valido(rec, t.get("ciudad", "")):
+                cache[ev_id] = rec
+    except Exception:
+        pass
+    return cache
+
+
+def extraer_recinto_de_jsonld(html_texto, ciudad=""):
+    for match in re.finditer(
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html_texto,
+        flags=re.DOTALL | re.IGNORECASE,
+    ):
+        crudo = match.group(1).strip()
+        if not crudo:
+            continue
+        try:
+            data = json.loads(crudo)
+        except Exception:
+            continue
+
+        nodos = []
+        if isinstance(data, list):
+            nodos.extend(data)
+        elif isinstance(data, dict):
+            if isinstance(data.get("@graph"), list):
+                nodos.extend(data["@graph"])
+            nodos.append(data)
+
+        for nodo in nodos:
+            if not isinstance(nodo, dict):
+                continue
+            loc = nodo.get("location")
+            if isinstance(loc, dict):
+                nombre = loc.get("name")
+                if es_recinto_valido(nombre, ciudad):
+                    return limpiar_texto(nombre)
+    return None
+
+
+def extraer_recinto_de_sidebar(html_texto, ciudad=""):
+    # Busca el encabezado "Ubicación" / "Location" del panel lateral de Smoothcomp
+    patron = re.compile(
+        r'<h[2-5][^>]*>\s*(?:Ubicaci[oó]n|Location)\s*</h[2-5]>(.{0,1200})',
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    match = patron.search(html_texto)
+    if not match:
+        return None
+    fragmento = match.group(1)
+    fragmento = re.sub(r"<(?:script|style)[^>]*>.*?</(?:script|style)>", " ", fragmento, flags=re.DOTALL | re.IGNORECASE)
+    fragmento = re.sub(r"<(?:br|/p|/div|/li|/a)[^>]*>", "\n", fragmento, flags=re.IGNORECASE)
+    fragmento = re.sub(r"<[^>]+>", " ", fragmento)
+    for linea in fragmento.splitlines():
+        cand = limpiar_texto(linea)
+        if es_recinto_valido(cand, ciudad):
+            return cand
+    return None
+
+
+def obtener_recinto_evento(link, bloque_json="", ciudad="", ev_id=None, cache_recintos=None):
+    # 1. Intentar leerlo del propio bloque JSON del listado (sin petición extra)
+    for campo in ("location_name", "venue", "location"):
+        m = re.search(rf'"{campo}"\s*:\s*"([^"]+)"', bloque_json)
+        if m:
+            cand = limpiar_texto(decodificar_json_str(m.group(1)))
+            if es_recinto_valido(cand, ciudad):
+                return cand
+
+    # 2. Intentar extraerlo de la ficha oficial del evento en Smoothcomp
+    if link:
+        try:
+            r = requests.get(link, headers=HEADERS, timeout=12)
+            if r.status_code == 200:
+                rec = extraer_recinto_de_jsonld(r.text, ciudad) or extraer_recinto_de_sidebar(r.text, ciudad)
+                if rec:
+                    return rec
+        except Exception as e:
+            print(f"Aviso al leer sede de {link}: {e}")
+
+    # 3. Respaldo: sede real previa en torneos.json o texto genérico limpio
+    if cache_recintos and ev_id and ev_id in cache_recintos:
+        return cache_recintos[ev_id]
+    return RECINTO_FALLBACK
+
+
 def url_respaldo_espana(nombre, circuito="Smoothcomp"):
     q = urllib.parse.quote_plus(nombre)
     c = (circuito or "").upper()
@@ -175,6 +353,8 @@ TORNEOS_BASE = [
     {"id": "sc-grappling-industries-madrid-2027", "nombre": "Grappling Industries Madrid (Round Robin)", "fecha": "2027-05-22", "ciudad": "Madrid", "recinto": "Pabellón Deportivo Madrid", "circuito": "Grappling Industries", "modalidades": ["Gi", "No-Gi"], "enlace": "https://grapplingindustries.smoothcomp.com/es/event/34939"},
 ]
 
+IDS_BASE = {eid for t in TORNEOS_BASE if (eid := extraer_event_id(t.get("enlace")))}
+
 
 def parsear_fecha_sc(texto_fecha):
     if not texto_fecha:
@@ -196,7 +376,7 @@ def parsear_fecha_sc(texto_fecha):
     return None
 
 
-def descubrir_eventos_smoothcomp_espana():
+def descubrir_eventos_smoothcomp_espana(cache_recintos=None):
     encontrados = []
     url = "https://smoothcomp.com/es/events/upcoming?countries=ES"
     try:
@@ -208,23 +388,31 @@ def descubrir_eventos_smoothcomp_espana():
         for match in patron_ev.finditer(r.text):
             bloque = match.group(0)
             ev_id = match.group(1)
-            titulo_raw = match.group(2).encode("utf-8").decode("unicode_escape", errors="ignore")
-            titulo = limpiar_texto(titulo_raw)
+            titulo = normalizar_titulo(decodificar_json_str(match.group(2)))
 
             if ev_id in IDS_EXCLUIDOS or not es_evento_bjj_grappling(titulo, "Smoothcomp"):
                 continue
 
             url_m = re.search(r'"url"\s*:\s*"([^"]+)"', bloque)
-            link = limpiar_texto(url_m.group(1)) if url_m else f"https://smoothcomp.com/es/event/{ev_id}"
+            link = limpiar_texto(decodificar_json_str(url_m.group(1))) if url_m else f"https://smoothcomp.com/es/event/{ev_id}"
             if "/en/event/" in link:
                 link = link.replace("/en/event/", "/es/event/")
 
             city_m = re.search(r'"location_city"\s*:\s*"([^"]+)"', bloque)
-            ciudad_raw = city_m.group(1).encode("utf-8").decode("unicode_escape", errors="ignore") if city_m else "España"
-            ciudad = limpiar_texto(ciudad_raw) or "España"
+            ciudad = limpiar_texto(decodificar_json_str(city_m.group(1))) if city_m else "España"
+            ciudad = ciudad or "España"
 
             date_m = re.search(r'"(?:startdate|datestart|date)"\s*:\s*"([^"]+)"', bloque)
             fecha_iso = parsear_fecha_sc(date_m.group(1)) if date_m else None
+
+            if ev_id in IDS_BASE:
+                recinto = RECINTO_FALLBACK
+            else:
+                recinto = obtener_recinto_evento(link, bloque, ciudad, ev_id=ev_id, cache_recintos=cache_recintos)
+
+            modalidades = ["Gi", "No-Gi"]
+            if re.search(r"\bkids\b", titulo, flags=re.IGNORECASE):
+                modalidades.append("Kids")
 
             encontrados.append({
                 "id": f"sc-auto-{ev_id}",
@@ -232,9 +420,9 @@ def descubrir_eventos_smoothcomp_espana():
                 "nombre": titulo,
                 "fecha": fecha_iso,
                 "ciudad": ciudad,
-                "recinto": "Sede en Smoothcomp Oficial",
+                "recinto": recinto,
                 "circuito": "Smoothcomp",
-                "modalidades": ["Gi", "No-Gi"],
+                "modalidades": modalidades,
                 "enlace": link,
             })
     except Exception as e:
@@ -244,7 +432,8 @@ def descubrir_eventos_smoothcomp_espana():
 
 def main():
     corte_iso = fecha_corte_iso()
-    eventos_vivos = descubrir_eventos_smoothcomp_espana()
+    cache_recintos = cargar_cache_recintos()
+    eventos_vivos = descubrir_eventos_smoothcomp_espana(cache_recintos=cache_recintos)
     print(f"Eventos BJJ/Grappling en España detectados en Smoothcomp: {len(eventos_vivos)}")
 
     torneos_finales = []
