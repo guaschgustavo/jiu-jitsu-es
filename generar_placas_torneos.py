@@ -1,7 +1,14 @@
+import html
 import json
 import os
+import re
 from datetime import datetime, timedelta
-from playwright.sync_api import sync_playwright
+
+try:
+    from zoneinfo import ZoneInfo
+    TZ_MADRID = ZoneInfo("Europe/Madrid")
+except Exception:
+    TZ_MADRID = None
 
 JSON_PATH = "torneos.json"
 OUT_FEED = "redes/torneos.jpeg"
@@ -11,53 +18,127 @@ MESES = ["", "ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT
 MESES_LARGO = ["", "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
                "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
 
-def cargar_torneos_proximos():
+MENORES = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "a", "al", "con"}
+SIGLAS_UPPER = {
+    "bjj", "adcc", "ibjjf", "ajp", "gsls", "ifk", "uws",
+    "d-bjj", "iiexpo", "mma", "fijjd", "aebjj", "aejjb"
+}
+CAPITALIZACION_EXACTA = {"no-gi": "No-Gi", "gi": "Gi", "kids": "Kids"}
+ROMANO_RE = re.compile(r"^(?:x{1,3}(?:ix|iv|v?i{0,3})|ix|iv|v?i{2,3})$", re.IGNORECASE)
+
+
+def fecha_hoy_espana():
+    if TZ_MADRID is not None:
+        return datetime.now(TZ_MADRID).date()
+    return datetime.now().date()
+
+
+def ventana_finde(hoy=None):
+    """Devuelve (inicio, fin) del fin de semana objetivo (viernes a domingo).
+    - Lunes a jueves (incluye la ejecución del jueves): viernes a domingo de esa semana.
+    - Viernes y sábado: desde hoy hasta el domingo actual.
+    - Domingo: viernes a domingo de la semana siguiente.
+    """
+    if hoy is None:
+        hoy = fecha_hoy_espana()
+
+    wd = hoy.weekday()  # lun=0 ... jue=3, vie=4, sáb=5, dom=6
+    if wd <= 3:
+        inicio = hoy + timedelta(days=4 - wd)
+        fin = inicio + timedelta(days=2)
+    elif wd in (4, 5):
+        inicio = hoy
+        fin = hoy + timedelta(days=6 - wd)
+    else:  # domingo
+        inicio = hoy + timedelta(days=5)
+        fin = inicio + timedelta(days=2)
+    return inicio, fin
+
+
+def normalizar_titulo(texto):
+    texto = str(texto or "").strip()
+    letras = [c for c in texto if c.isalpha()]
+    if letras and (sum(1 for c in letras if c.isupper()) / len(letras)) > 0.75:
+        palabras = texto.lower().split()
+        res = []
+        for i, p in enumerate(palabras):
+            limpia = p.strip("()[]|:,.-")
+            if limpia in CAPITALIZACION_EXACTA:
+                res.append(p.replace(limpia, CAPITALIZACION_EXACTA[limpia]))
+            elif limpia in SIGLAS_UPPER or (len(limpia) >= 2 and ROMANO_RE.match(limpia)):
+                res.append(p.upper())
+            elif i > 0 and p in MENORES and res[-1] != "|":
+                res.append(p)
+            else:
+                res.append(p.capitalize())
+        texto = " ".join(res)
+    else:
+        texto = re.sub(r"\bbjj\b", "BJJ", texto)
+    return texto
+
+
+def cargar_torneos_finde(hoy=None):
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     torneos = data if isinstance(data, list) else data.get("torneos", [])
-    hoy = datetime.now().date()
-    limite = hoy + timedelta(days=14)
+    inicio, fin = ventana_finde(hoy)
 
     filtrados = []
     for t in torneos:
-        fecha_str = t.get("fecha", "")[:10]
+        fecha_str = str(t.get("fecha", "")).strip()[:10]
+        if not fecha_str:
+            continue
         try:
             fecha_dt = datetime.strptime(fecha_str, "%Y-%m-%d").date()
         except ValueError:
             continue
-        if hoy <= fecha_dt <= limite:
-            t["_dt"] = fecha_dt
-            filtrados.append(t)
 
-    filtrados.sort(key=lambda x: x["_dt"])
-    return filtrados
+        fecha_fin_str = str(t.get("fecha_fin") or fecha_str).strip()[:10]
+        try:
+            fecha_fin_dt = datetime.strptime(fecha_fin_str, "%Y-%m-%d").date()
+        except ValueError:
+            fecha_fin_dt = fecha_dt
+
+        if fecha_dt <= fin and fecha_fin_dt >= inicio:
+            item = dict(t)
+            item["_dt"] = fecha_dt
+            filtrados.append(item)
+
+    filtrados.sort(key=lambda x: (x["_dt"], normalizar_titulo(x.get("nombre") or x.get("titulo") or "")))
+    return filtrados, inicio, fin
+
 
 def formatear_modalidad(t):
     mod = t.get("modalidad") or t.get("modalidades") or t.get("categorias") or ""
     if isinstance(mod, list):
-        return " / ".join(mod)
+        return " / ".join(str(m) for m in mod)
     return str(mod)
+
+
+def formatear_rango(primer_dt, ultimo_dt):
+    if primer_dt == ultimo_dt:
+        return f"{primer_dt.day} DE {MESES_LARGO[primer_dt.month]} • {primer_dt.year}"
+    if primer_dt.year != ultimo_dt.year:
+        return f"{primer_dt.day} {MESES[primer_dt.month]} {primer_dt.year} AL {ultimo_dt.day} {MESES[ultimo_dt.month]} {ultimo_dt.year}"
+    if primer_dt.month == ultimo_dt.month:
+        return f"{primer_dt.day} AL {ultimo_dt.day} DE {MESES_LARGO[ultimo_dt.month]} • {ultimo_dt.year}"
+    return f"{primer_dt.day} {MESES[primer_dt.month]} AL {ultimo_dt.day} {MESES[ultimo_dt.month]} • {ultimo_dt.year}"
+
 
 def construir_html(torneos, es_story=False):
     max_items = 7 if es_story else 5
     visibles = torneos[:max_items]
     extra = len(torneos) - len(visibles)
 
-    primer_dt = visibles[0]["_dt"]
-    ultimo_dt = visibles[-1]["_dt"]
-    rango_texto = (
-        f"{primer_dt.day} AL {ultimo_dt.day} DE {MESES_LARGO[ultimo_dt.month]}"
-        if primer_dt.month == ultimo_dt.month
-        else f"{primer_dt.day} {MESES[primer_dt.month]} AL {ultimo_dt.day} {MESES[ultimo_dt.month]}"
-    )
+    rango_texto = formatear_rango(visibles[0]["_dt"], visibles[-1]["_dt"])
 
     cards_html = ""
     for t in visibles:
         dt = t["_dt"]
-        nombre = t.get("nombre") or t.get("titulo") or "Torneo BJJ"
-        ciudad = t.get("ciudad") or t.get("ubicacion") or t.get("lugar") or "España"
-        mod = formatear_modalidad(t)
+        nombre = html.escape(normalizar_titulo(t.get("nombre") or t.get("titulo") or "Torneo BJJ"))
+        ciudad = html.escape(str(t.get("ciudad") or t.get("ubicacion") or t.get("lugar") or "España"))
+        mod = html.escape(formatear_modalidad(t))
         detalle = f"{ciudad} • {mod}" if mod else ciudad
 
         cards_html += f"""
@@ -74,16 +155,16 @@ def construir_html(torneos, es_story=False):
         """
 
     palabra = "torneo" if extra == 1 else "torneos"
-    extra_html = f'<div class="extra">+ {extra} {palabra} más en www.jiu-jitsu.es</div>' if extra > 0 else ""
+    extra_html = f'<div class="extra">+ {extra} {palabra} más en jiu-jitsu.es</div>' if extra > 0 else ""
 
     width, height = (1080, 1920) if es_story else (1080, 1080)
-    pad_top = "140px" if es_story else "32px"
-    pad_bottom = "130px" if es_story else "30px"
-    card_pad = "22px 26px" if es_story else "12px 18px"
-    gap_list = "18px" if es_story else "12px"
-    title_size = "32px" if es_story else "25px"
+    pad_top = "210px" if es_story else "32px"
+    pad_bottom = "250px" if es_story else "30px"
+    card_pad = "20px 26px" if es_story else "12px 18px"
+    gap_list = "14px" if es_story else "12px"
+    title_size = "31px" if es_story else "25px"
     h1_size = "74px" if es_story else "64px"
-    date_size = "86px" if es_story else "74px"
+    date_size = "82px" if es_story else "74px"
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -150,44 +231,46 @@ def construir_html(torneos, es_story=False):
 </head>
 <body>
   <div class="header">
-    <div class="handle">@jiu_jitsu_es</div>
+    <div class="handle">@jiu_jitsu.es</div>
     <h1>AGENDA DE TORNEOS</h1>
-    <div class="sub-bar">PRÓXIMAS FECHAS • JIU-JITSU EN ESPAÑA</div>
-    <div class="rango">{rango_texto} • {ultimo_dt.year}</div>
+    <div class="sub-bar">ESTE FIN DE SEMANA • JIU-JITSU EN ESPAÑA</div>
+    <div class="rango">{rango_texto}</div>
   </div>
   <div class="list">
     {cards_html}
     {extra_html}
   </div>
   <div class="footer">
-    <div class="url-box">WWW.JIU-JITSU.ES</div>
+    <div class="url-box">JIU-JITSU.ES</div>
     <div class="brand">JIU-JITSU<span>.ES</span><small>COMUNIDAD ONLINE</small></div>
   </div>
 </body>
 </html>"""
 
+
 def main():
-    torneos = cargar_torneos_proximos()
+    from playwright.sync_api import sync_playwright
+
+    torneos, inicio, fin = cargar_torneos_finde()
     if not torneos:
-        print("No hay torneos en los próximos 14 días. No se actualizan las placas.")
+        print(f"No hay torneos del {inicio} al {fin} (viernes a domingo). No se actualizan las placas.")
         return
 
     os.makedirs("redes", exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
 
-        # 1. Placa Feed (1080x1080)
         page_feed = browser.new_page(viewport={"width": 1080, "height": 1080})
         page_feed.set_content(construir_html(torneos, es_story=False))
         page_feed.screenshot(path=OUT_FEED, type="jpeg", quality=92)
 
-        # 2. Placa Story (1080x1920)
         page_story = browser.new_page(viewport={"width": 1080, "height": 1920})
         page_story.set_content(construir_html(torneos, es_story=True))
         page_story.screenshot(path=OUT_STORY, type="jpeg", quality=92)
 
         browser.close()
-    print(f"Placas generadas con {len(torneos)} torneos.")
+    print(f"Placas generadas con {len(torneos)} torneos ({inicio} al {fin}).")
+
 
 if __name__ == "__main__":
     main()
