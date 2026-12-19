@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 import time
@@ -29,6 +30,8 @@ PALABRAS_EXCLUIDAS = [
     "française", "francaise", "healthcare", "moto", "property",
     "luxinvest", "los atos", "castillo de la nava", "estación", "metro"
 ]
+
+PROVINCIAS_GENERICAS = {"otras", "cataluna", "andalucia", "pais vasco", "euskadi", "espana", ""}
 
 # Formato: (Nombre, Ciudad, Provincia, Filial, Coach, Direccion, Lat, Lng, Tel, IG, Web)
 DATOS_SEMILLA = [
@@ -87,10 +90,6 @@ DATOS_SEMILLA = [
      "Prof. Chen Moraes", "Carrer de Còrsega 520, 08025 Barcelona",
      41.4042, 2.1715, "+34 931 25 44 90", "@anacondabjj",
      "https://anacondabjj.com"),
-    ("Templum BCN Jiu Jitsu", "Barcelona", "Barcelona", "Templum BCN",
-     "Prof. Yan Cabral", "Carrer d'Entença 113, 08015 Barcelona",
-     41.3812, 2.1485, "+34 936 33 81 31", "@templumbcn",
-     "https://templumbcn.com"),
     ("GFTeam Barcelona BJJ", "Barcelona", "Barcelona", "GFTeam",
      "Instructor Certificado", "Carrer de Mallorca 410, 08013 Barcelona",
      41.4030, 2.1740, "+34 633 74 11 90", "@gfteambarcelona",
@@ -145,10 +144,6 @@ DATOS_SEMILLA = [
      "Instructor Certificado", "Avinguda de Sant Onofre 32, 46930 Quart de Poblet",
      39.4820, -0.4430, "+34 673 21 90 44", "@fightgroundbjj",
      "https://www.instagram.com/fightgroundbjj/"),
-    ("Climent Club BJJ Alicante", "Alicante", "Alicante", "Climent Club",
-     "Agustín y Jorge Climent", "Calle Poeta Sansano 25, 03005 Alicante",
-     38.3585, -0.4882, "+34 661 29 38 40", "@climentclub",
-     "https://www.instagram.com/climentclub/"),
     ("Checkmat Alicante BJJ", "Alicante", "Alicante", "Checkmat",
      "Instructor Certificado", "Calle Pardo Gimeno 45, 03007 Alicante",
      38.3490, -0.4910, "+34 678 19 22 45", "@checkmatalicante",
@@ -367,10 +362,17 @@ TERMINOS_BUSQUEDA = [
 
 
 def slugify(text):
-    t = unicodedata.normalize('NFD', str(text))
-    t = t.encode('ascii', 'ignore').decode('utf-8')
-    t = re.sub(r'[^a-zA-Z0-9\s-]', '', t).strip().lower()
-    return re.sub(r'[\s-]+', '-', t)
+    t = unicodedata.normalize("NFD", str(text or ""))
+    t = t.encode("ascii", "ignore").decode("utf-8")
+    t = re.sub(r"[^a-zA-Z0-9\s-]", "", t).strip().lower()
+    return re.sub(r"[\s-]+", "-", t)
+
+
+def normalizar_texto(text):
+    t = unicodedata.normalize("NFKD", str(text or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"[^a-z0-9\s]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def armar_url_maps(nombre, ciudad):
@@ -378,42 +380,137 @@ def armar_url_maps(nombre, ciudad):
     return f"https://www.google.com/maps/search/?api=1&query={q}"
 
 
-def normalizar_academia(ac, indice):
-    nombre = ac.get("nombre") or ac.get("name") or "Academia BJJ"
-    ciudad = ac.get("ciudad") or "Madrid"
-    provincia = ac.get("provincia") or ac.get("region") or ciudad
-    direccion = ac.get("direccion") or f"{ciudad}, España"
+def extraer_whatsapp_movil(tel_raw, wa_previo=""):
+    """Solo devuelve número para wa.me si es móvil válido (en España: 6xx/7xx).
+    Los fijos españoles (8xx/9xx) se dejan vacíos para que la web muestre botón de llamada.
+    """
+    candidato = re.sub(r"[^0-9]", "", str(wa_previo or tel_raw or ""))
+    if not candidato:
+        return ""
+    if candidato.startswith("00"):
+        candidato = candidato[2:]
+    if len(candidato) == 9:
+        if candidato[0] in ("6", "7"):
+            return "34" + candidato
+        return ""
+    if len(candidato) == 11 and candidato.startswith("34"):
+        if candidato[2] in ("6", "7"):
+            return candidato
+        return ""
+    # Otros números internacionales móviles con prefijo de país (si no son España)
+    if len(candidato) >= 10 and not candidato.startswith("34"):
+        return candidato
+    return ""
+
+
+def distancia_metros(lat1, lng1, lat2, lng2):
+    r = 6371000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def tokens_nombre(nombre):
+    stop = {"bjj", "jiu", "jitsu", "jiujitsu", "brazilian", "academy", "academia", "club", "team", "espana", "de", "la", "el", "en", "y"}
+    return {t for t in normalizar_texto(nombre).split() if len(t) > 1 and t not in stop}
+
+
+def calle_base(direccion):
+    parte = str(direccion or "").split(",")[0]
+    return normalizar_texto(parte)
+
+
+def coincide_academia(ac_a, ac_b):
+    """Detecta duplicados por nombre, misma calle/ciudad o proximidad (<150m) con afinidad."""
+    nom_a = normalizar_texto(ac_a.get("nombre"))
+    nom_b = normalizar_texto(ac_b.get("nombre"))
+    if nom_a and nom_a == nom_b:
+        return True
+
+    ciudad_a = ac_a.get("ciudad_slug") or slugify(str(ac_a.get("ciudad", "")).split("(")[0])
+    ciudad_b = ac_b.get("ciudad_slug") or slugify(str(ac_b.get("ciudad", "")).split("(")[0])
+    misma_ciudad = bool(ciudad_a and ciudad_a == ciudad_b)
+
+    # Misma calle y número dentro de la misma ciudad
+    calle_a = calle_base(ac_a.get("direccion"))
+    calle_b = calle_base(ac_b.get("direccion"))
+    if misma_ciudad and calle_a and calle_b and calle_a == calle_b:
+        return True
+
+    # Misma ubicación física (< 150 m) con solapamiento de marca/nombre o misma dirección
+    ca = ac_a.get("coordenadas") or {}
+    cb = ac_b.get("coordenadas") or {}
+    if ca.get("lat") and ca.get("lng") and cb.get("lat") and cb.get("lng"):
+        dist = distancia_metros(ca["lat"], ca["lng"], cb["lat"], cb["lng"])
+        if dist < 150:
+            tok_a = tokens_nombre(ac_a.get("nombre"))
+            tok_b = tokens_nombre(ac_b.get("nombre"))
+            if (tok_a & tok_b) or (nom_a in nom_b) or (nom_b in nom_a):
+                return True
+        if misma_ciudad and dist < 400:
+            tok_a = tokens_nombre(ac_a.get("nombre"))
+            tok_b = tokens_nombre(ac_b.get("nombre"))
+            if tok_a and tok_b and (tok_a <= tok_b or tok_b <= tok_a):
+                return True
+
+    return False
+
+
+def asignar_id_unico(candidato, ciudad_slug, ids_usados):
+    if candidato and candidato not in ids_usados:
+        ids_usados.add(candidato)
+        return candidato
+    n = 1
+    while True:
+        prop = f"bjj-{ciudad_slug}-{n:02d}"
+        if prop not in ids_usados:
+            ids_usados.add(prop)
+            return prop
+        n += 1
+
+
+def normalizar_academia(ac, indice, ids_usados=None):
+    nombre = str(ac.get("nombre") or ac.get("name") or "Academia BJJ").strip()
+    ciudad = str(ac.get("ciudad") or "Madrid").strip()
+    provincia = str(ac.get("provincia") or ac.get("region") or ciudad).strip()
+    if normalizar_texto(provincia) in PROVINCIAS_GENERICAS:
+        provincia = ciudad.split("(")[0].strip() or "España"
+    direccion = str(ac.get("direccion") or f"{ciudad}, España").strip()
 
     coords = ac.get("coordenadas") or {}
     lat = float(ac.get("lat") or coords.get("lat") or 40.4168)
     lng = float(ac.get("lng") or coords.get("lng") or -3.7038)
 
-    cp_match = re.search(r'\b(\d{5})\b', direccion)
+    cp_match = re.search(r"\b(\d{5})\b", direccion)
     cp_def = cp_match.group(1) if cp_match else "28000"
     codigo_postal = ac.get("codigo_postal") or cp_def
 
     cont = ac.get("contacto") or {}
-    tel_raw = ac.get("telefono") or cont.get("telefono") or ""
-    wa_num = cont.get("whatsapp") or re.sub(r'[^0-9]', '', tel_raw)
-    if len(wa_num) == 9 and wa_num[0] in ['6', '7']:
-        wa_num = "34" + wa_num
+    tel_raw = str(ac.get("telefono") or cont.get("telefono") or "").strip()
+    wa_num = extraer_whatsapp_movil(tel_raw, cont.get("whatsapp", ""))
 
-    ig_raw = ac.get("instagram") or cont.get("instagram") or ""
+    ig_raw = str(ac.get("instagram") or cont.get("instagram") or "").strip()
     if ig_raw and not ig_raw.startswith("@") and "instagram.com/" in ig_raw:
         partes_ig = [p for p in ig_raw.split("/") if p]
         ig_raw = "@" + partes_ig[-1]
     elif ig_raw and not ig_raw.startswith("@"):
         ig_raw = "@" + ig_raw
 
-    web_raw = ac.get("web") or cont.get("web") or ""
+    web_raw = str(ac.get("web") or cont.get("web") or "").strip()
     if web_raw and not web_raw.startswith("http"):
         web_raw = "https://" + web_raw
     if not web_raw:
         web_raw = armar_url_maps(nombre, ciudad)
 
-    ciudad_slug = slugify(ciudad.split('(')[0])
+    ciudad_slug = slugify(ciudad.split("(")[0])
     academia_slug = slugify(f"{nombre}-{ciudad_slug}")
-    nuevo_id = ac.get("id") or f"bjj-{ciudad_slug}-{indice:02d}"
+    id_candidato = ac.get("id") or f"bjj-{ciudad_slug}-{indice:02d}"
+    if ids_usados is not None:
+        nuevo_id = asignar_id_unico(id_candidato, ciudad_slug, ids_usados)
+    else:
+        nuevo_id = id_candidato
 
     horarios = (
         ac.get("horarios_resumen")
@@ -474,53 +571,53 @@ def tiene_contacto_real(ac):
     return bool(tel or wa or ig or tiene_web_propia)
 
 
-def cargar_existentes():
+def cargar_existentes(ids_usados):
     if not os.path.exists(ARCHIVO_JSON):
         return []
-    mapa_semilla = {s[0].lower().strip(): s for s in DATOS_SEMILLA}
     with open(ARCHIVO_JSON, "r", encoding="utf-8") as f:
         data = json.load(f)
-        lista = data if isinstance(data, list) else []
-        limpias = []
-        for ac in lista:
-            nom = str(ac.get("nombre") or "").strip()
-            nom_low = nom.lower()
-            if any(ex in nom_low for ex in PALABRAS_EXCLUIDAS):
-                continue
-            if nom_low in ["atos", "de la riva"]:
-                continue
-            if nom_low in mapa_semilla:
-                continue
-            if ac.get("destacada_premium") or tiene_contacto_real(ac):
-                limpias.append(normalizar_academia(ac, len(limpias) + 1))
-        return limpias
+    lista = data if isinstance(data, list) else []
+    limpias = []
+    for ac in lista:
+        nom = str(ac.get("nombre") or "").strip()
+        nom_low = nom.lower()
+        if any(ex in nom_low for ex in PALABRAS_EXCLUIDAS):
+            continue
+        if nom_low in ["atos", "de la riva"]:
+            continue
+        if not (ac.get("destacada_premium") or tiene_contacto_real(ac)):
+            continue
+        norm_ac = normalizar_academia(ac, len(limpias) + 1, ids_usados=ids_usados)
+        if not any(coincide_academia(norm_ac, ya) for ya in limpias):
+            limpias.append(norm_ac)
+    return limpias
 
 
 def main():
-    academias = cargar_existentes()
+    ids_usados = set()
+    academias = cargar_existentes(ids_usados)
     print(f"Academias previas con contacto completo: {len(academias)}")
 
-    vistos = {ac["nombre"].lower().strip() for ac in academias}
     nuevas = 0
 
     for s in DATOS_SEMILLA:
-        clave = s[0].lower().strip()
-        if clave not in vistos:
-            vistos.add(clave)
-            dic_sem = {
-                "nombre": s[0],
-                "ciudad": s[1],
-                "provincia": s[2],
-                "afiliacion": s[3],
-                "head_coach": s[4],
-                "direccion": s[5],
-                "lat": s[6],
-                "lng": s[7],
-                "telefono": s[8],
-                "instagram": s[9],
-                "web": s[10]
-            }
-            academias.append(normalizar_academia(dic_sem, len(academias) + 1))
+        dic_sem = {
+            "nombre": s[0],
+            "ciudad": s[1],
+            "provincia": s[2],
+            "afiliacion": s[3],
+            "head_coach": s[4],
+            "direccion": s[5],
+            "lat": s[6],
+            "lng": s[7],
+            "telefono": s[8],
+            "instagram": s[9],
+            "web": s[10]
+        }
+        cand = normalizar_academia(dic_sem, len(academias) + 1)
+        if not any(coincide_academia(cand, ya) for ya in academias):
+            cand["id"] = asignar_id_unico(cand["id"], cand["ciudad_slug"], ids_usados)
+            academias.append(cand)
             nuevas += 1
 
     for termino in TERMINOS_BUSQUEDA:
@@ -548,10 +645,6 @@ def main():
                 if not nombre or not es_academia_valida(nombre, item.get("type", "")):
                     continue
 
-                clave = nombre.lower().strip()
-                if clave in vistos:
-                    continue
-
                 addr = item.get("address", {})
                 calle = addr.get("road") or addr.get("pedestrian") or ""
                 numero = addr.get("house_number") or ""
@@ -573,7 +666,6 @@ def main():
                 if not calle or not ciudad or not (web or tel or ig):
                     continue
 
-                vistos.add(clave)
                 dir_limpia = f"{calle} {numero}".strip()
                 if cp:
                     dir_limpia += f", {cp} {ciudad}"
@@ -591,8 +683,11 @@ def main():
                     "telefono": tel,
                     "instagram": ig
                 }
-                academias.append(normalizar_academia(bruto, len(academias) + 1))
-                nuevas += 1
+                cand = normalizar_academia(bruto, len(academias) + 1)
+                if not any(coincide_academia(cand, ya) for ya in academias):
+                    cand["id"] = asignar_id_unico(cand["id"], cand["ciudad_slug"], ids_usados)
+                    academias.append(cand)
+                    nuevas += 1
         except Exception as e:
             print(f"Error en '{termino}': {e}")
 
@@ -620,10 +715,10 @@ def main():
         with open(ARCHIVO_HTML, "r", encoding="utf-8") as f:
             html = f.read()
         academias_js_str = json.dumps(academias, ensure_ascii=False)
-        patron = r'const FALLBACK_ACADEMIAS = \[.*?\];'
+        patron = r"const FALLBACK_ACADEMIAS = \[.*?\];"
         html_nuevo = re.sub(
             patron,
-            lambda _: f'const FALLBACK_ACADEMIAS = {academias_js_str};',
+            lambda _: f"const FALLBACK_ACADEMIAS = {academias_js_str};",
             html,
             flags=re.DOTALL
         )

@@ -61,7 +61,7 @@
     "clase_prueba_gratis": true,
     "contacto": {
       "telefono": "+34 936 33 81 31",
-      "whatsapp": "34936338131",
+      "whatsapp": "",
       "web": "https://templumbcn.com",
       "instagram": "@templumbcn"
     },
@@ -238,7 +238,7 @@
     "clase_prueba_gratis": true,
     "contacto": {
       "telefono": "+34 921 43 74 53",
-      "whatsapp": "34921437453",
+      "whatsapp": "",
       "web": "https://bjjmadrid.com",
       "instagram": "@lotus_bjj_espana"
     },
@@ -650,50 +650,13 @@
     "descripcion_seo": "Entrena en Daniel Ladero Academy BJJ, BJJ en Las Palmas de Gran Canaria."
   },
   {
-    "id": "bjj-madrid-21",
-    "slug": "lotus-club-bjj-madrid-madrid",
-    "nombre": "Lotus Club BJJ Madrid",
-    "ciudad": "Madrid",
-    "provincia": "Madrid",
-    "ciudad_slug": "madrid",
-    "direccion": "Lotus Club BJJ Madrid, 25, Bajo C, Calle de Agustín de Foxá, Castilla, Chamartín, Madrid, Comunidad de Madrid, 28036, España",
-    "codigo_postal": "28036",
-    "coordenadas": {
-      "lat": 40.4704265,
-      "lng": -3.6857607
-    },
-    "afiliacion": "Lotus Club BJJ Madrid",
-    "head_coach": "Instructor Certificado",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids",
-      "Competición"
-    ],
-    "horarios_resumen": "Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat",
-    "clase_prueba_gratis": true,
-    "contacto": {
-      "telefono": "+34 653 74 44 37",
-      "whatsapp": "34653744437",
-      "web": "https://www.google.com/maps/search/?api=1&query=Lotus+Club+BJJ+Madrid+Madrid+Espa%C3%B1a",
-      "instagram": ""
-    },
-    "rating": {
-      "valor": 4.9,
-      "resenas_count": 35
-    },
-    "verificada": true,
-    "destacada_premium": false,
-    "descripcion_seo": "Entrena en Lotus Club BJJ Madrid, BJJ en Madrid."
-  },
-  {
     "id": "bjj-zumaia-22",
     "slug": "gracie-barra-zumaia",
-    "nombre": "Gracie Barra",
+    "nombre": "Gracie Barra Zumaia",
     "ciudad": "Zumaia",
-    "provincia": "Otras",
+    "provincia": "Guipúzcoa",
     "ciudad_slug": "zumaia",
-    "direccion": "Gracie Barra, 14, Ardantzabidea auzoa, Ardantzabidea, Zumaia, Guipúzcoa, País Vasco, 20750, España",
+    "direccion": "Ardantzabidea Auzoa 14, 20750 Zumaia, Guipúzcoa",
     "codigo_postal": "20750",
     "coordenadas": {
       "lat": 43.297838,
@@ -721,22 +684,22 @@
     },
     "verificada": true,
     "destacada_premium": false,
-    "descripcion_seo": "Entrena en Gracie Barra, BJJ en Zumaia."
+    "descripcion_seo": "Entrena en Gracie Barra Zumaia, BJJ en Zumaia."
   },
   {
     "id": "bjj-barcelona-24",
     "slug": "tenth-planet-jiu-jitsu-barcelona",
-    "nombre": "Tenth Planet - Jiu jitsu",
+    "nombre": "Tenth Planet Jiu-Jitsu (Gràcia)",
     "ciudad": "Barcelona",
-    "provincia": "Cataluña",
+    "provincia": "Barcelona",
     "ciudad_slug": "barcelona",
-    "direccion": "Tenth Planet - Jiu jitsu, Carrer de Sant Pere Màrtir, la Vila de Gràcia, Gràcia, Barcelona, Barcelonés, Barcelona, Cataluña, 08012, España",
+    "direccion": "Carrer de Sant Pere Màrtir, Vila de Gràcia, 08012 Barcelona",
     "codigo_postal": "08012",
     "coordenadas": {
       "lat": 41.399808,
       "lng": 2.156878
     },
-    "afiliacion": "Tenth Planet - Jiu jitsu",
+    "afiliacion": "10th Planet",
     "head_coach": "Instructor Certificado",
     "modalidades": [
       "Gi",
@@ -758,81 +721,7 @@
     },
     "verificada": true,
     "destacada_premium": false,
-    "descripcion_seo": "Entrena en Tenth Planet - Jiu jitsu, BJJ en Barcelona."
-  },
-  {
-    "id": "bjj-tarifa-28",
-    "slug": "roger-gracie-academy-tarifa",
-    "nombre": "Roger Gracie Academy",
-    "ciudad": "Tarifa",
-    "provincia": "Andalucía",
-    "ciudad_slug": "tarifa",
-    "direccion": "Roger Gracie Academy, Calle Braille, 13 de Enero, Tarifa, Campo de Gibraltar, Cádiz, Andalucía, 11380, España",
-    "codigo_postal": "11380",
-    "coordenadas": {
-      "lat": 36.0165191,
-      "lng": -5.6061397
-    },
-    "afiliacion": "Roger Gracie Academy",
-    "head_coach": "Instructor Certificado",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids",
-      "Competición"
-    ],
-    "horarios_resumen": "Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat",
-    "clase_prueba_gratis": true,
-    "contacto": {
-      "telefono": "+34673234196",
-      "whatsapp": "34673234196",
-      "web": "https://www.google.com/maps/search/?api=1&query=Roger+Gracie+Academy+Tarifa+Espa%C3%B1a",
-      "instagram": ""
-    },
-    "rating": {
-      "valor": 4.9,
-      "resenas_count": 35
-    },
-    "verificada": true,
-    "destacada_premium": false,
-    "descripcion_seo": "Entrena en Roger Gracie Academy, BJJ en Tarifa."
-  },
-  {
-    "id": "bjj-madrid-29",
-    "slug": "checkmat-madrid-samurai-jiu-jitsu-madrid",
-    "nombre": "Checkmat Madrid / Samurai Jiu Jitsu",
-    "ciudad": "Madrid",
-    "provincia": "Madrid",
-    "ciudad_slug": "madrid",
-    "direccion": "Calle de Juan Español 38, Madrid",
-    "codigo_postal": "28000",
-    "coordenadas": {
-      "lat": 40.3879,
-      "lng": -3.7011
-    },
-    "afiliacion": "Checkmat Madrid / Samurai Jiu Jitsu",
-    "head_coach": "Instructor Certificado",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids",
-      "Competición"
-    ],
-    "horarios_resumen": "Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat",
-    "clase_prueba_gratis": true,
-    "contacto": {
-      "telefono": "",
-      "whatsapp": "",
-      "web": "https://checkmatmadrid.com",
-      "instagram": ""
-    },
-    "rating": {
-      "valor": 4.9,
-      "resenas_count": 35
-    },
-    "verificada": true,
-    "destacada_premium": false,
-    "descripcion_seo": "Entrena en Checkmat Madrid / Samurai Jiu Jitsu, BJJ en Madrid."
+    "descripcion_seo": "Entrena en Tenth Planet Jiu-Jitsu (Gràcia), BJJ en Barcelona."
   },
   {
     "id": "bjj-madrid-24",
@@ -859,7 +748,7 @@
     "clase_prueba_gratis": true,
     "contacto": {
       "telefono": "+34 914 34 55 18",
-      "whatsapp": "34914345518",
+      "whatsapp": "",
       "web": "https://mathiasribeiro.com",
       "instagram": "@mathiasribeiroteam"
     },
@@ -1303,7 +1192,7 @@
     "clase_prueba_gratis": true,
     "contacto": {
       "telefono": "+34 931 25 44 90",
-      "whatsapp": "34931254490",
+      "whatsapp": "",
       "web": "https://anacondabjj.com",
       "instagram": "@anacondabjj"
     },
@@ -1314,43 +1203,6 @@
     "verificada": true,
     "destacada_premium": false,
     "descripcion_seo": "Entrena en Anaconda BJJ Barcelona, BJJ en Barcelona."
-  },
-  {
-    "id": "bjj-barcelona-37",
-    "slug": "templum-bcn-jiu-jitsu-barcelona",
-    "nombre": "Templum BCN Jiu Jitsu",
-    "ciudad": "Barcelona",
-    "provincia": "Barcelona",
-    "ciudad_slug": "barcelona",
-    "direccion": "Carrer d'Entença 113, 08015 Barcelona",
-    "codigo_postal": "08015",
-    "coordenadas": {
-      "lat": 41.3812,
-      "lng": 2.1485
-    },
-    "afiliacion": "Templum BCN",
-    "head_coach": "Prof. Yan Cabral",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids",
-      "Competición"
-    ],
-    "horarios_resumen": "Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat",
-    "clase_prueba_gratis": true,
-    "contacto": {
-      "telefono": "+34 936 33 81 31",
-      "whatsapp": "34936338131",
-      "web": "https://templumbcn.com",
-      "instagram": "@templumbcn"
-    },
-    "rating": {
-      "valor": 4.9,
-      "resenas_count": 35
-    },
-    "verificada": true,
-    "destacada_premium": false,
-    "descripcion_seo": "Entrena en Templum BCN Jiu Jitsu, BJJ en Barcelona."
   },
   {
     "id": "bjj-barcelona-38",
@@ -1832,43 +1684,6 @@
     "verificada": true,
     "destacada_premium": false,
     "descripcion_seo": "Entrena en Fight Ground Jiu-Jitsu Academy, BJJ en Quart de Poblet."
-  },
-  {
-    "id": "bjj-alicante-51",
-    "slug": "climent-club-bjj-alicante-alicante",
-    "nombre": "Climent Club BJJ Alicante",
-    "ciudad": "Alicante",
-    "provincia": "Alicante",
-    "ciudad_slug": "alicante",
-    "direccion": "Calle Poeta Sansano 25, 03005 Alicante",
-    "codigo_postal": "03005",
-    "coordenadas": {
-      "lat": 38.3585,
-      "lng": -0.4882
-    },
-    "afiliacion": "Climent Club",
-    "head_coach": "Agustín y Jorge Climent",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids",
-      "Competición"
-    ],
-    "horarios_resumen": "Lunes a Viernes: Mañanas y Tardes | Sábados: Open Mat",
-    "clase_prueba_gratis": true,
-    "contacto": {
-      "telefono": "+34 661 29 38 40",
-      "whatsapp": "34661293840",
-      "web": "https://www.instagram.com/climentclub/",
-      "instagram": "@climentclub"
-    },
-    "rating": {
-      "valor": 4.9,
-      "resenas_count": 35
-    },
-    "verificada": true,
-    "destacada_premium": false,
-    "descripcion_seo": "Entrena en Climent Club BJJ Alicante, BJJ en Alicante."
   },
   {
     "id": "bjj-alicante-52",
@@ -2487,7 +2302,7 @@
     "clase_prueba_gratis": true,
     "contacto": {
       "telefono": "+34 944 07 69 10",
-      "whatsapp": "34944076910",
+      "whatsapp": "",
       "web": "https://ufight.es",
       "instagram": "@ufightbilbao"
     },
