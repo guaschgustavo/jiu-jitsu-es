@@ -676,7 +676,7 @@ def generar_html_en(academias, torneos):
         <a href="#map-spain" class="hover:text-amber-400 transition">Map</a>
         <a href="#cities" class="hover:text-amber-400 transition">Cities</a>
         <a href="#tournaments" class="hover:text-amber-400 transition">Tournaments</a>
-        <a href="/" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 hover:border-amber-500 text-amber-400 transition">ES 🇪🇸</a>
+        <a href="/" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 hover:border-amber-500 text-amber-400 transition">Español</a>
       </nav>
     </div>
   </header>
