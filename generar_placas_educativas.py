@@ -1,4 +1,5 @@
 import csv
+import html
 import io
 import os
 import urllib.request
@@ -12,6 +13,10 @@ OUTPUT_DIR = "redes"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
+def limpiar_campo(row, clave):
+    return html.escape(str(row.get(clave) or "").strip())
+
+
 def build_html(row, is_story=False):
     width = 1080
     height = 1920 if is_story else 1350
@@ -20,6 +25,12 @@ def build_html(row, is_story=False):
     title_size = 64 if is_story else 54
     card_font = 32 if is_story else 29
     gap_cards = 34 if is_story else 24
+
+    categoria = limpiar_campo(row, "categoria")
+    titulo = limpiar_campo(row, "titulo")
+    punto_1 = limpiar_campo(row, "punto_1")
+    punto_2 = limpiar_campo(row, "punto_2")
+    punto_3 = limpiar_campo(row, "punto_3")
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -143,28 +154,28 @@ def build_html(row, is_story=False):
 </head>
 <body>
   <div class="header">
-    <div class="handle">@jiu_jitsu_es</div>
-    <div class="badge">{row['categoria']}</div>
-    <h1>{row['titulo']}</h1>
+    <div class="handle">@jiu_jitsu.es</div>
+    <div class="badge">{categoria}</div>
+    <h1>{titulo}</h1>
   </div>
 
   <div class="cards">
     <div class="card">
       <div class="num">01</div>
-      <div class="text">{row['punto_1']}</div>
+      <div class="text">{punto_1}</div>
     </div>
     <div class="card">
       <div class="num">02</div>
-      <div class="text">{row['punto_2']}</div>
+      <div class="text">{punto_2}</div>
     </div>
     <div class="card">
       <div class="num">03</div>
-      <div class="text">{row['punto_3']}</div>
+      <div class="text">{punto_3}</div>
     </div>
   </div>
 
   <div class="footer">
-    <div class="cta">WWW.JIU-JITSU.ES</div>
+    <div class="cta">JIU-JITSU.ES</div>
     <div class="brand">
       <div class="brand-main">JIU-JITSU<span>.ES</span></div>
       <div class="brand-sub">COMUNIDAD ONLINE</div>
@@ -176,7 +187,7 @@ def build_html(row, is_story=False):
 
 def main():
     req = urllib.request.Request(SHEET_CSV_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req) as resp:
+    with urllib.request.urlopen(req, timeout=20) as resp:
         csv_text = resp.read().decode("utf-8")
 
     rows = list(csv.DictReader(io.StringIO(csv_text)))
