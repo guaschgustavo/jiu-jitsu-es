@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   actualizar-academias:
     runs-on: ubuntu-latest
@@ -21,15 +25,31 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Instalar dependencias
-        run: pip install requests beautifulsoup4
+      - name: Instalar dependencias y fuentes
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          pip install requests pillow
 
       - name: Ejecutar scraper de OpenStreetMap
         run: python actualizar_academias_osm.py
 
-      - name: Guardar cambios en academias.json y academias.geojson
+      - name: Regenerar páginas SEO por ciudad y sitemap
+        run: python generar_ciudades.py
+
+      - name: Regenerar placas de ciudades para Instagram
+        run: python generar_placas_ciudades.py
+
+      - name: Guardar cambios en academias, ciudades y placas
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add academias.json academias.geojson index.html
-          git diff --staged --quiet || (git commit -m "chore: actualizar academias BJJ España desde OSM" && git push)
+          git add -- academias.json academias.geojson index.html sitemap.xml '*/index.html' redes/ciudades/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar academias BJJ España, ciudades y placas desde OSM"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 3
+            done
+          else
+            echo "Sin cambios nuevos para publicar."
+          fi

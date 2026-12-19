@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   actualizar-torneos:
     runs-on: ubuntu-latest
@@ -24,7 +28,7 @@ jobs:
 
       - name: Instalar dependencias
         run: |
-          pip install requests beautifulsoup4 playwright
+          pip install requests playwright
           python -m playwright install --with-deps chromium
 
       - name: Ejecutar scraper de Smoothcomp
@@ -36,10 +40,20 @@ jobs:
       - name: Generar placas de torneos (fin de semana)
         run: python generar_placas_torneos.py
 
-      - name: Guardar cambios en torneos.json, index.html y placas
+      - name: Guardar cambios en torneos.json, index.html, ciudades y placas
         run: |
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Action Bot"
-          git add .
-          git diff --staged --quiet || git commit -m "Auto-update: Torneos BJJ y placas fin de semana"
-          git push
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -- torneos.json index.html sitemap.xml '*/index.html'
+          for f in redes/torneos.jpeg redes/torneos-story.jpeg; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update: Torneos BJJ y placas fin de semana"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 3
+            done
+          else
+            echo "Sin cambios nuevos para publicar."
+          fi

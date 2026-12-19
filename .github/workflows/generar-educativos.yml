@@ -8,28 +8,45 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Instalar Playwright
         run: |
           pip install playwright
-          playwright install chromium
+          python -m playwright install --with-deps chromium
 
       - name: Generar placas desde Google Sheets
         run: python generar_placas_educativas.py
 
       - name: Subir placas al repositorio
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add redes/educativo-*.jpeg
-          git diff --staged --quiet || git commit -m "chore: actualizar placas educativas IG"
-          git push
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          shopt -s nullglob
+          files=(redes/educativo-*.jpeg)
+          if [ ${#files[@]} -gt 0 ]; then
+            git add "${files[@]}"
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar placas educativas IG"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 3
+            done
+          else
+            echo "Sin placas educativas nuevas para publicar."
+          fi
