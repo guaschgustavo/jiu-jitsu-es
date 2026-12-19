@@ -11,19 +11,17 @@ CIUDADES_TOP_5 = [
     {
         "slug": "madrid",
         "nombre": "Madrid",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Madrid | Mapa y Horarios",
-        "descripcion": "Explora las academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Madrid por zona. Compara horarios, entrenamientos Gi y No-Gi y pide tu clase de prueba.",
         "lat": 40.4168,
         "lng": -3.7038,
         "zoom": 11,
         "match_provincias": ["madrid"],
-        "match_ciudades": ["madrid", "las rozas", "las-rozas-de-madrid", "alcobendas", "mostoles", "leganes", "arganda", "arganda del rey"]
+        "match_ciudades": ["madrid", "las rozas", "las-rozas-de-madrid", "alcobendas", "mostoles", "leganes", "arganda", "arganda del rey"],
+        "zonas": "Chamartín, Malasaña, Retiro, Tetuán, Delicias, Las Rozas, Alcobendas y Móstoles",
+        "intro_local": "Madrid concentra la mayor densidad de tatamis de España, con escuelas consolidadas en zonas como Chamartín, Malasaña, Retiro, Tetuán y Delicias, además de opciones en el área metropolitana (Las Rozas, Alcobendas y Móstoles). Es además sede habitual de grandes citas como el Madrid Spring Open IBJJF, Kimura Cup, Polaris Open y Grappling Industries."
     },
     {
         "slug": "barcelona",
         "nombre": "Barcelona",
-        "titulo": "Academias de BJJ en Barcelona | Jiu-Jitsu, Mapa y Clases",
-        "descripcion": "Guía de academias de Brazilian Jiu-Jitsu (BJJ) y Grappling en Barcelona, Badalona, Sabadell y Terrassa. Mapa, horarios, open mats y clase de prueba.",
         "lat": 41.3874,
         "lng": 2.1686,
         "zoom": 11,
@@ -33,117 +31,119 @@ CIUDADES_TOP_5 = [
             "castelldefels", "el papiol", "el-papiol",
             "llinars del valles", "llinars-del-valles",
             "hospitalet", "sant cugat", "mataro", "granollers"
-        ]
+        ],
+        "zonas": "Eixample, Poblenou, Sants, Gràcia, Badalona, Sabadell y Terrassa",
+        "intro_local": "Barcelona es uno de los polos europeos del Brazilian Jiu-Jitsu y el Grappling, con academias repartidas entre Eixample, Poblenou, Sants y Gràcia, además de clubes en Badalona, Sabadell y Terrassa. La provincia acoge durante el año el Barcelona International Open IBJJF, la Cataluña BJJ Cup y varios opens en el área metropolitana."
     },
     {
         "slug": "valencia",
         "nombre": "Valencia",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Valencia | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Valencia. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 39.4699,
         "lng": -0.3763,
         "zoom": 12,
         "match_provincias": ["valencia"],
-        "match_ciudades": ["valencia", "quart de poblet", "quart-de-poblet"]
+        "match_ciudades": ["valencia", "quart de poblet", "quart-de-poblet"],
+        "zonas": "Camins al Grau, Centro, Patraix y Quart de Poblet",
+        "intro_local": "La escena de Jiu-Jitsu Brasileño en Valencia destaca por su ritmo de competición y sus open mats semanales en barrios como Camins al Grau, el centro y Patraix, junto a escuelas en Quart de Poblet. Además, el Velódromo Luis Puig es sede habitual de paradas del circuito AJP Tour en España."
     },
     {
         "slug": "sevilla",
         "nombre": "Sevilla",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Sevilla | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Sevilla. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 37.3891,
         "lng": -5.9845,
         "zoom": 12,
         "match_provincias": ["sevilla"],
-        "match_ciudades": ["sevilla"]
+        "match_ciudades": ["sevilla"],
+        "zonas": "Los Remedios, Nervión y Sevilla Norte",
+        "intro_local": "En Sevilla puedes entrenar Jiu-Jitsu Brasileño (Gi y No-Gi) con grupos tanto para principiantes como para competidores en zonas como Los Remedios, Nervión y el norte de la ciudad. Consulta en el mapa las escuelas verificadas y contacta por WhatsApp para coordinar tu primera clase de prueba."
     },
     {
         "slug": "malaga",
         "nombre": "Málaga",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Málaga | Mapa y Clases",
-        "descripcion": "Encuentra academias de Jiu-Jitsu Brasileño (BJJ) en Málaga, Marbella y Fuengirola. Mapa actualizado, horarios para principiantes y clase de prueba.",
         "lat": 36.7213,
         "lng": -4.4214,
         "zoom": 10,
         "match_provincias": ["malaga"],
-        "match_ciudades": ["malaga", "torremolinos", "marbella", "fuengirola", "antequera"]
+        "match_ciudades": ["malaga", "torremolinos", "marbella", "fuengirola", "antequera"],
+        "zonas": "Málaga capital, Torremolinos, Marbella, Fuengirola y Antequera",
+        "intro_local": "Málaga y la Costa del Sol combinan escuelas locales con tatamis muy frecuentados por practicantes internacionales durante todo el año. Encontrarás academias de BJJ, No-Gi y MMA tanto en Málaga capital como en Torremolinos, Fuengirola, Marbella y Antequera."
     },
     {
         "slug": "zaragoza",
         "nombre": "Zaragoza",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Zaragoza | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Zaragoza. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 41.6488,
         "lng": -0.8891,
         "zoom": 12,
         "match_provincias": ["zaragoza"],
-        "match_ciudades": ["zaragoza"]
+        "match_ciudades": ["zaragoza"],
+        "zonas": "Delicias, Universidad y centro de Zaragoza",
+        "intro_local": "Zaragoza cuenta con una comunidad de BJJ y Grappling muy activa, con academias consolidadas en zonas como Delicias y el entorno de Fernando el Católico. Revisa sus horarios de mañanas, tardes y open mats de sábado para empezar desde cero o sumarte a rodar si estás de paso."
     },
     {
         "slug": "bilbao",
         "nombre": "Bilbao",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Bilbao | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Bilbao, Barakaldo y Getxo. Ubicaciones en el mapa, horarios y clase de prueba.",
         "lat": 43.2630,
         "lng": -2.9350,
         "zoom": 11,
         "match_provincias": ["vizcaya", "bizkaia"],
-        "match_ciudades": ["bilbao", "barakaldo", "getxo", "portugalete", "santurtzi", "leioa", "mungia", "zamudio"]
+        "match_ciudades": ["bilbao", "barakaldo", "getxo", "portugalete", "santurtzi", "leioa", "mungia", "zamudio"],
+        "zonas": "Bilbao centro, Leioa y Mungia (Bizkaia)",
+        "intro_local": "En Bilbao y Bizkaia la oferta de Jiu-Jitsu Brasileño abarca tanto el centro de la capital como localidades cercanas como Leioa y Mungia. Es una zona con fuerte tradición competitiva en el norte de España y torneos regulares en el País Vasco."
     },
     {
         "slug": "alicante",
         "nombre": "Alicante",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Alicante | Mapa y Clases",
-        "descripcion": "Descubre las escuelas de Jiu-Jitsu Brasileño (BJJ) en Alicante, Elche y Benidorm. Mapa interactivo, horarios Gi/No-Gi y clase de prueba.",
         "lat": 38.3452,
         "lng": -0.4810,
         "zoom": 10,
         "match_provincias": ["alicante", "alacant"],
-        "match_ciudades": ["alicante", "elche", "benidorm", "san vicente del raspeig", "san-vicente-del-raspeig", "torrevieja", "altea", "mutxamel"]
+        "match_ciudades": ["alicante", "elche", "benidorm", "san vicente del raspeig", "san-vicente-del-raspeig", "torrevieja", "altea", "mutxamel"],
+        "zonas": "Alicante capital, San Vicente del Raspeig y Elche",
+        "intro_local": "Alicante es una referencia nacional en deportes de contacto, Grappling y BJJ, con academias de primer nivel en Alicante capital, San Vicente del Raspeig y Elche. Además, la provincia alberga torneos abiertos en sedes como Altea y Mutxamel."
     },
     {
         "slug": "murcia",
         "nombre": "Murcia",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Murcia | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Murcia y Cartagena. Ubicaciones en el mapa, horarios y pide tu clase de prueba.",
         "lat": 37.9922,
         "lng": -1.1307,
         "zoom": 11,
         "match_provincias": ["murcia"],
-        "match_ciudades": ["murcia", "cartagena", "molina de segura", "molina-de-segura", "alcantarilla", "archena", "villanueva del rio segura"]
+        "match_ciudades": ["murcia", "cartagena", "molina de segura", "molina-de-segura", "alcantarilla", "archena", "villanueva del rio segura"],
+        "zonas": "Murcia centro y Cartagena",
+        "intro_local": "La Región de Murcia ofrece academias de Jiu-Jitsu Brasileño y Grappling en Murcia capital y Cartagena, acompañadas por un calendario local muy activo con torneos abiertos en municipios como Archena y Villanueva del Río Segura."
     },
     {
         "slug": "mallorca",
         "nombre": "Mallorca",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Mallorca | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Palma de Mallorca. Ubicaciones en el mapa, horarios, open mats y clase de prueba.",
         "lat": 39.5696,
         "lng": 2.6502,
         "zoom": 10,
         "match_provincias": ["islas baleares - mallorca", "mallorca"],
-        "match_ciudades": ["palma de mallorca", "palma-de-mallorca", "mallorca", "calvia", "inca", "manacor", "marratxi", "llucmajor"]
+        "match_ciudades": ["palma de mallorca", "palma-de-mallorca", "mallorca", "calvia", "inca", "manacor", "marratxi", "llucmajor"],
+        "zonas": "Palma de Mallorca y alrededores",
+        "intro_local": "Palma de Mallorca cuenta con escuelas verificadas de BJJ y Grappling abiertas tanto a residentes como a viajeros que buscan un drop-in o open mat en la isla. Consulta su ubicación exacta en el mapa y contacta directamente para confirmar horarios de Gi y No-Gi."
     },
     {
         "slug": "granada",
         "nombre": "Granada",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Granada | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Granada. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 37.1773,
         "lng": -3.5986,
         "zoom": 12,
         "match_provincias": ["granada"],
-        "match_ciudades": ["granada", "armilla", "maracena"]
+        "match_ciudades": ["granada", "armilla", "maracena"],
+        "zonas": "Camino de Ronda y centro de Granada",
+        "intro_local": "Granada ofrece entrenamientos de Jiu-Jitsu Brasileño (Gi y No-Gi) en pleno Camino de Ronda, con ambiente cercano para principiantes y preparación para los torneos andaluces y nacionales que se celebran en la provincia."
     },
     {
         "slug": "salamanca",
         "nombre": "Salamanca",
-        "titulo": "Academias de BJJ y Jiu-Jitsu en Salamanca | Mapa y Clases",
-        "descripcion": "Directorio de academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en Salamanca. Consulta ubicaciones en el mapa, horarios, Gi/No-Gi y pide tu clase de prueba.",
         "lat": 40.9701,
         "lng": -5.6635,
         "zoom": 12,
         "match_provincias": ["salamanca"],
-        "match_ciudades": ["salamanca"]
+        "match_ciudades": ["salamanca"],
+        "zonas": "Avenida de Portugal y centro de Salamanca",
+        "intro_local": "En Salamanca puedes iniciarte o continuar tu entrenamiento de Brazilian Jiu-Jitsu y Grappling en un entorno ideal tanto para locales como para estudiantes universitarios. Consulta la ficha verificada para pedir tu clase de prueba."
     }
 ]
 
@@ -197,7 +197,6 @@ def filtrar_academias(academias, cfg):
             or any(contiene_termino(ciudad, m) for m in cfg["match_ciudades"])
         ):
             resultado.append(a)
-    # Ordenar: destacadas primero, luego por rating
     resultado.sort(key=lambda x: (not x.get("destacada_premium", False), -(x.get("rating", {}).get("valor", 0))))
     return resultado
 
@@ -216,10 +215,27 @@ def filtrar_torneos(torneos, cfg):
     return resultado
 
 
+def construir_seo_ciudad(cfg, num_academias, num_torneos):
+    nombre = cfg["nombre"]
+    zonas = cfg.get("zonas", nombre)
+
+    if num_academias == 1:
+        titulo = f"BJJ en {nombre}: Academia Verificada | Mapa y Clase de Prueba"
+        desc = f"Dónde entrenar Jiu-Jitsu Brasileño (BJJ) y Grappling en {nombre} ({zonas}). Mapa interactivo, horarios Gi y No-Gi y contacto directo."
+    else:
+        titulo = f"BJJ en {nombre}: {num_academias} Academias Verificadas | Mapa y Horarios"
+        extra_torneos = f" y {num_torneos} próximos torneos" if num_torneos > 1 else (" y próximo torneo local" if num_torneos == 1 else "")
+        desc = f"Compara {num_academias} academias de Jiu-Jitsu Brasileño (BJJ) y Grappling en {nombre} ({zonas}). Mapa, horarios Gi/No-Gi, clase de prueba{extra_torneos}."
+
+    return titulo, desc
+
+
 def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vigentes=0):
     nombre = cfg["nombre"]
     slug = cfg["slug"]
     url_canonica = f"https://jiu-jitsu.es/{slug}/"
+    titulo_seo, desc_seo = construir_seo_ciudad(cfg, len(academias_ciudad), len(torneos_ciudad))
+    intro_local = cfg.get("intro_local", "")
 
     # Tarjetas de academias
     cards_html = []
@@ -236,9 +252,16 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
         rating = a.get("rating", {}).get("valor", 4.9)
         contacto = a.get("contacto", {})
         wa = contacto.get("whatsapp", "")
+        tel = contacto.get("telefono", "")
         web = contacto.get("web", "")
 
-        btn_wa = f'<a href="https://wa.me/{wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>' if wa else ""
+        if wa:
+            btn_contacto = f'<a href="https://wa.me/{wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>'
+        elif tel:
+            tel_limpio = re.sub(r"\s+", "", tel)
+            btn_contacto = f'<a href="tel:{html.escape(tel_limpio)}" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">📞 {html.escape(tel)}</a>'
+        else:
+            btn_contacto = ""
         btn_web = f'<a href="{html.escape(web)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Web / Info ↗</a>' if web else ""
 
         cards_html.append(f"""
@@ -255,7 +278,7 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
             <div class="flex flex-wrap gap-1.5 mb-4">{mods}</div>
           </div>
           <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
-            {btn_wa}
+            {btn_contacto}
             {btn_web}
           </div>
         </article>
@@ -303,7 +326,6 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
         )
         torneos_html = f'<p class="text-sm text-slate-400 col-span-full">No hay torneos confirmados próximamente en {nombre}. <a href="/#torneos" class="text-amber-400 underline">{cta_torneos}</a></p>'
 
-    # Enlaces a las otras ciudades
     otras_ciudades = "".join(
         f'<a href="/{c["slug"]}/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en {c["nombre"]}</a>'
         for c in CIUDADES_TOP_5 if c["slug"] != slug
@@ -313,43 +335,74 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
 
     schema_json = json.dumps({
         "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": f"Academias de Jiu-Jitsu Brasileño en {nombre}",
-        "url": url_canonica,
-        "numberOfItems": len(academias_ciudad),
-        "itemListElement": [
+        "@graph": [
             {
-                "@type": "ListItem",
-                "position": i + 1,
-                "name": a.get("nombre", ""),
-                "url": a.get("contacto", {}).get("web") or url_canonica
+                "@type": "ItemList",
+                "name": f"Academias de Jiu-Jitsu Brasileño en {nombre}",
+                "url": url_canonica,
+                "numberOfItems": len(academias_ciudad),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i + 1,
+                        "name": a.get("nombre", ""),
+                        "url": a.get("contacto", {}).get("web") or url_canonica
+                    }
+                    for i, a in enumerate(academias_ciudad)
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": f"¿Puedo probar una clase gratis de BJJ en {nombre}?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": f"La mayoría de las academias de {nombre} en JIU-JITSU.ES ofrecen una primera clase de prueba sin compromiso para principiantes."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": f"¿Necesito kimono (Gi) el primer día para entrenar en {nombre}?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No hace falta comprar un Gi antes de empezar; muchas escuelas prestan kimono o te permiten probar en clase de No-Gi (Grappling) con ropa deportiva."
+                        }
+                    }
+                ]
             }
-            for i, a in enumerate(academias_ciudad)
         ]
     }, ensure_ascii=False)
+
+    bloque_intro_local = (
+        f'<section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-5 mb-8 text-sm text-slate-300 leading-relaxed">'
+        f'<p>{html.escape(intro_local)}</p>'
+        f'</section>'
+    ) if intro_local else ""
 
     return f"""<!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(cfg["titulo"])}</title>
-  <meta name="description" content="{html.escape(cfg["descripcion"])}">
+  <title>{html.escape(titulo_seo)}</title>
+  <meta name="description" content="{html.escape(desc_seo)}">
   <link rel="canonical" href="{url_canonica}">
   <!-- Open Graph / WhatsApp / Instagram Preview -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="JIU-JITSU.ES">
-  <meta property="og:title" content="{html.escape(cfg["titulo"])}">
-  <meta property="og:description" content="{html.escape(cfg["descripcion"])}">
+  <meta property="og:title" content="{html.escape(titulo_seo)}">
+  <meta property="og:description" content="{html.escape(desc_seo)}">
   <meta property="og:url" content="{url_canonica}">
   <meta property="og:image" content="https://jiu-jitsu.es/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JIU-JITSU.ES — Academias y Torneos de BJJ en {html.escape(nombre)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{html.escape(cfg["titulo"])}">
-  <meta name="twitter:description" content="{html.escape(cfg["descripcion"])}">
+  <meta name="twitter:title" content="{html.escape(titulo_seo)}">
+  <meta name="twitter:description" content="{html.escape(desc_seo)}">
   <meta name="twitter:image" content="https://jiu-jitsu.es/og-image.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f59e0b'%3EBJJ%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -382,9 +435,11 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
     <h1 class="text-3xl sm:text-4xl font-black text-white mb-3">
       Academias de Jiu-Jitsu Brasileño (BJJ) en <span class="text-amber-400">{nombre}</span>
     </h1>
-    <p class="text-slate-400 text-sm sm:text-base max-w-3xl mb-8">
+    <p class="text-slate-400 text-sm sm:text-base max-w-3xl mb-6">
       Encuentra dónde entrenar Gi, No-Gi y Grappling en {nombre} y su área metropolitana. Actualmente listamos <strong class="text-white">{texto_conteo}</strong> con ubicación exacta y contacto directo.
     </p>
+
+    {bloque_intro_local}
 
     <section class="mb-10">
       <div id="mapa-ciudad" class="w-full h-80 sm:h-96 rounded-2xl border border-slate-800 z-10"></div>
