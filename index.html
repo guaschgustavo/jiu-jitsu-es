@@ -13,11 +13,14 @@
     <meta property="og:title" content="Academias de Jiu-Jitsu (BJJ) en España | Mapa y Torneos">
     <meta property="og:description" content="Encuentra tu academia de Brazilian Jiu-Jitsu (BJJ) y Grappling en España. Mapa interactivo por ciudad, horarios, clase de prueba y próximos torneos.">
     <meta property="og:url" content="https://jiu-jitsu.es/">
-    <meta property="og:image" content="https://jiu-jitsu.es/redes/torneos.jpeg">
+    <meta property="og:image" content="https://jiu-jitsu.es/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="JIU-JITSU.ES — Academias y Torneos de BJJ y Grappling en España">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Academias de Jiu-Jitsu (BJJ) en España | Mapa y Torneos">
     <meta name="twitter:description" content="Encuentra tu academia de Brazilian Jiu-Jitsu (BJJ) y Grappling en España. Mapa interactivo por ciudad, horarios, clase de prueba y próximos torneos.">
-    <meta name="twitter:image" content="https://jiu-jitsu.es/redes/torneos.jpeg">
+    <meta name="twitter:image" content="https://jiu-jitsu.es/og-image.jpg">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f59e0b'%3EBJJ%3C/text%3E%3C/svg%3E">
 
     <!-- Schema.org JSON-LD Base (WebSite + Organization + FAQ SEO) -->
@@ -954,7 +957,7 @@
                 : (typeof FALLBACK_TORNEOS !== 'undefined' ? FALLBACK_TORNEOS : []);
 
             const torneosVigentes = listaTorneosRaw.filter(t => t && t.fecha && t.fecha >= hoyISO);
-            const imgDefault = "https://jiu-jitsu.es/redes/torneos.jpeg";
+            const imgDefault = "https://jiu-jitsu.es/og-image.jpg";
 
             const eventosGraph = torneosVigentes.map((t) => {
                 const modalidadesTexto = (t.modalidades || ['Gi', 'No-Gi']).join(', ');

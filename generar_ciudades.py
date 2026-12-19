@@ -343,6 +343,15 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
   <meta property="og:title" content="{html.escape(cfg["titulo"])}">
   <meta property="og:description" content="{html.escape(cfg["descripcion"])}">
   <meta property="og:url" content="{url_canonica}">
+  <meta property="og:image" content="https://jiu-jitsu.es/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JIU-JITSU.ES — Academias y Torneos de BJJ en {html.escape(nombre)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(cfg["titulo"])}">
+  <meta name="twitter:description" content="{html.escape(cfg["descripcion"])}">
+  <meta name="twitter:image" content="https://jiu-jitsu.es/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f59e0b'%3EBJJ%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
