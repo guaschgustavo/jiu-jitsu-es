@@ -232,6 +232,24 @@ def es_recinto_valido(candidato, ciudad=""):
     return True
 
 
+def cargar_torneos_manuales():
+    """Conserva los torneos agregados con agregar_torneo.py (manual=True) mientras sigan vigentes."""
+    manuales = []
+    if not os.path.exists(ARCHIVO_JSON):
+        return manuales
+    try:
+        with open(ARCHIVO_JSON, "r", encoding="utf-8") as f:
+            previos = json.load(f)
+        if not isinstance(previos, list):
+            return manuales
+        for t in previos:
+            if isinstance(t, dict) and (t.get("manual") is True or str(t.get("id", "")).startswith("manual-")):
+                manuales.append(dict(t))
+    except Exception:
+        pass
+    return manuales
+
+
 def cargar_cache_recintos():
     """Conserva recintos reales ya guardados en torneos.json."""
     cache = {}
@@ -432,6 +450,27 @@ def main():
             ids_usados.add(id_final)
 
         torneos_finales.append(item)
+
+    manuales_previos = cargar_torneos_manuales()
+    manuales_conservados = 0
+    for tm in manuales_previos:
+        item = dict(tm)
+        item["nombre"] = limpiar_texto(item.get("nombre"))
+        item["ciudad"] = limpiar_texto(item.get("ciudad"))
+        item["recinto"] = limpiar_texto(item.get("recinto")) or RECINTO_FALLBACK
+        item["manual"] = True
+        if not item["nombre"] or not es_vigente(item.get("fecha"), corte_iso):
+            continue
+        if any(coincide_evento(item, ya) for ya in torneos_finales):
+            continue
+        id_m = extraer_event_id(item.get("enlace"))
+        if id_m:
+            ids_usados.add(id_m)
+        torneos_finales.append(item)
+        manuales_conservados += 1
+
+    if manuales_conservados:
+        print(f"Torneos manuales vigentes conservados: {manuales_conservados}")
 
     nuevos_agregados = 0
     for ev in eventos_vivos:
