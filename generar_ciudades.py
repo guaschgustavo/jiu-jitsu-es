@@ -496,14 +496,273 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vig
 """
 
 
+
+
+def generar_html_en(academias, torneos):
+    hoy = date.today().isoformat()
+    torneos_vigentes = sorted(
+        [t for t in torneos if str(t.get("fecha", "")) >= hoy],
+        key=lambda x: x.get("fecha", "9999-12-31")
+    )
+    total_ac = len(academias)
+    total_to = len(torneos_vigentes)
+
+    # Top cities with live counts
+    ciudades_cards = []
+    for cfg in CIUDADES_TOP_5:
+        n_ac = len(filtrar_academias(academias, cfg))
+        label = "1 academy" if n_ac == 1 else f"{n_ac} academies"
+        ciudades_cards.append(
+            f'<a href="/{cfg["slug"]}/" class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-xl p-4 transition flex flex-col justify-between">'
+            f'<span class="text-base font-bold text-white">{html.escape(cfg["nombre"])}</span>'
+            f'<span class="text-xs text-amber-400 font-semibold mt-1">{label} →</span>'
+            f'</a>'
+        )
+
+    # Featured academies (premium first, then top rated, max 9)
+    destacadas = sorted(
+        academias,
+        key=lambda x: (not x.get("destacada_premium", False), -(x.get("rating", {}).get("resenas_count", 0)))
+    )[:9]
+
+    ac_cards = []
+    for a in destacadas:
+        nom = html.escape(a.get("nombre", ""))
+        ciudad = html.escape(a.get("ciudad", "Spain"))
+        dir_txt = html.escape(a.get("direccion", ""))
+        contacto = a.get("contacto", {})
+        wa = contacto.get("whatsapp", "")
+        tel = contacto.get("telefono", "")
+        web = contacto.get("web", "")
+        mods = "".join(
+            f'<span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{html.escape(m)}</span>'
+            for m in a.get("modalidades", [])
+        )
+        if wa:
+            btn_c = f'<a href="https://wa.me/{wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">WhatsApp</a>'
+        elif tel:
+            tel_clean = re.sub(r"\s+", "", tel)
+            btn_c = f'<a href="tel:{html.escape(tel_clean)}" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">📞 Call</a>'
+        else:
+            btn_c = ""
+        btn_w = f'<a href="{html.escape(web)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-slate-700 transition">Website ↗</a>' if web else ""
+
+        ac_cards.append(f"""
+        <article class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">{ciudad}</span>
+            <h3 class="text-lg font-bold text-white mt-2 mb-1">{nom}</h3>
+            <p class="text-xs text-slate-400 mb-3">📍 {dir_txt}</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">{mods}</div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">{btn_c}{btn_w}</div>
+        </article>
+        """)
+
+    # Upcoming tournaments (next 6)
+    to_cards = []
+    for t in torneos_vigentes[:6]:
+        to_cards.append(f"""
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">{html.escape(t.get("circuito", "BJJ"))}</span>
+              <span class="text-xs text-slate-300">📅 {html.escape(str(t.get("fecha", "")))}</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">{html.escape(t.get("nombre", ""))}</h3>
+            <p class="text-xs text-slate-400 mb-3">📍 {html.escape(t.get("ciudad", "Spain"))}</p>
+          </div>
+          <a href="{html.escape(t.get("enlace", "https://jiu-jitsu.es/#torneos"))}" target="_blank" rel="noopener" class="text-xs font-bold text-amber-400 hover:text-amber-300">Event Details &amp; Registration ↗</a>
+        </div>
+        """)
+
+    marcadores = [
+        {
+            "nombre": a.get("nombre", ""),
+            "ciudad": a.get("ciudad", ""),
+            "direccion": a.get("direccion", ""),
+            "lat": a["coordenadas"]["lat"],
+            "lng": a["coordenadas"]["lng"],
+        }
+        for a in academias
+        if a.get("coordenadas") and a["coordenadas"].get("lat") and a["coordenadas"].get("lng")
+    ]
+
+    titulo = f"Spanish Jiu-Jitsu (BJJ) Guide: {total_ac} Academies, Open Mats & Tournaments in Spain"
+    desc = f"Visiting or living in Spain? Explore {total_ac} verified Brazilian Jiu-Jitsu (BJJ) & Grappling academies across Madrid, Barcelona, Valencia, Malaga, Mallorca & Ibiza, plus {total_to} upcoming tournaments."
+
+    schema_en = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": titulo,
+                "url": "https://jiu-jitsu.es/en/",
+                "inLanguage": "en",
+                "description": desc
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Can I drop in for a BJJ class or Open Mat while visiting Spain?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Most Spanish Jiu-Jitsu academies welcome travelers for drop-in classes and Saturday Open Mats. Message the gym via WhatsApp or Instagram in advance to confirm schedule and mat fee."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do BJJ academies in Spain offer No-Gi and English-friendly classes?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, nearly all major academies in Madrid, Barcelona, Valencia, Malaga, Mallorca, and Ibiza run both Gi and No-Gi schedules, and many coaches speak English."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where can I find upcoming BJJ tournaments in Spain?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "JIU-JITSU.ES tracks upcoming IBJJF, AJP Tour, Smoothcomp, ADCC, and Spain BJJ Tour competitions across Spain, updated automatically every week."
+                        }
+                    }
+                ]
+            }
+        ]
+    }, ensure_ascii=False)
+
+    return f"""<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(titulo)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="https://jiu-jitsu.es/en/">
+  <link rel="alternate" hreflang="es" href="https://jiu-jitsu.es/">
+  <link rel="alternate" hreflang="en" href="https://jiu-jitsu.es/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jiu-jitsu.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="JIU-JITSU.ES">
+  <meta property="og:title" content="{html.escape(titulo)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:url" content="https://jiu-jitsu.es/en/">
+  <meta property="og:image" content="https://jiu-jitsu.es/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(titulo)}">
+  <meta name="twitter:description" content="{html.escape(desc)}">
+  <meta name="twitter:image" content="https://jiu-jitsu.es/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f59e0b'%3EBJJ%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">{schema_en}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Inter', sans-serif;" class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-50 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="/en/" class="flex flex-col items-center leading-none">
+        <span style="font-family: 'Oswald', sans-serif;" class="text-3xl font-bold tracking-tight text-white">JIU-JITSU<span class="text-sky-500">.ES</span></span>
+        <span class="text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase mt-1">SPAIN BJJ DIRECTORY</span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold text-slate-300">
+        <a href="#map-spain" class="hover:text-amber-400 transition">Map</a>
+        <a href="#cities" class="hover:text-amber-400 transition">Cities</a>
+        <a href="#tournaments" class="hover:text-amber-400 transition">Tournaments</a>
+        <a href="/" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 hover:border-amber-500 text-amber-400 transition">ES 🇪🇸</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 flex-1 w-full">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-4">
+      🥋 Spanish Jiu-Jitsu &amp; Grappling Directory
+    </span>
+    <h1 class="text-3xl sm:text-5xl font-black text-white mb-4 leading-tight">
+      Where to Train <span class="text-amber-400">Brazilian Jiu-Jitsu (BJJ)</span> in Spain
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base max-w-3xl mb-8">
+      Whether you are traveling for a drop-in, moving to Spain, or looking for a weekend Open Mat, browse <strong class="text-white">{total_ac} verified BJJ &amp; Grappling academies</strong> and <strong class="text-white">{total_to} upcoming tournaments</strong> across Madrid, Barcelona, Valencia, Malaga, Seville, Mallorca, Ibiza, and the Canary Islands.
+    </p>
+
+    <section id="map-spain" class="mb-12">
+      <div id="mapa-spain-en" class="w-full h-80 sm:h-96 rounded-2xl border border-slate-800 z-10"></div>
+    </section>
+
+    <section id="cities" class="mb-12">
+      <h2 class="text-2xl font-bold text-white mb-5">Browse BJJ Academies by City</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {"".join(ciudades_cards)}
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <div class="flex items-end justify-between mb-5 gap-4">
+        <h2 class="text-2xl font-bold text-white">Featured Spanish BJJ Academies</h2>
+        <a href="/#directorio" class="text-xs font-bold text-amber-400 hover:underline">View all {total_ac} gyms →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {"".join(ac_cards)}
+      </div>
+    </section>
+
+    <section id="tournaments" class="mb-12">
+      <div class="flex items-end justify-between mb-5 gap-4">
+        <h2 class="text-2xl font-bold text-white">Upcoming BJJ &amp; Grappling Tournaments in Spain</h2>
+        <a href="/#torneos" class="text-xs font-bold text-amber-400 hover:underline">Full calendar ({total_to}) →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {"".join(to_cards)}
+      </div>
+    </section>
+
+    <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 mb-10">
+      <h2 class="text-lg font-bold text-white mb-3">Drop-In &amp; Training FAQ in Spain</h2>
+      <div class="space-y-3 text-sm text-slate-400">
+        <p><strong class="text-slate-200">Can I drop in for a class or Open Mat?</strong> Yes — most academies in Spain welcome visiting grapplers. Send a quick WhatsApp message to confirm class times, Gi/No-Gi days, and drop-in fees.</p>
+        <p><strong class="text-slate-200">Are classes friendly for English speakers?</strong> In major hubs like Madrid, Barcelona, Valencia, Malaga, Mallorca, and Ibiza, many head coaches and training partners speak English.</p>
+        <p><strong class="text-slate-200">Need IBJJF weight divisions?</strong> <a href="/#guias" class="text-amber-400 underline">Check our interactive IBJJF Gi &amp; No-Gi weight calculator</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © 2026 JIU-JITSU.ES — Spanish Jiu-Jitsu (BJJ) &amp; Grappling Directory · <a href="/" class="text-amber-400 hover:underline">Versión en Español</a>
+  </footer>
+
+  <script>
+    const markers = {json.dumps(marcadores, ensure_ascii=False)};
+    const map = L.map('mapa-spain-en').setView([40.2, -3.7], 6);
+    L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
+      attribution: '© OpenStreetMap contributors'
+    }}).addTo(map);
+    markers.forEach(m => {{
+      L.marker([m.lat, m.lng]).addTo(map).bindPopup(`<b>${{m.nombre}}</b><br>${{m.ciudad}}<br><small>${{m.direccion}}</small>`);
+    }});
+  </script>
+</body>
+</html>
+"""
+
+
 def actualizar_sitemap():
     hoy = date.today().isoformat()
-    urls = ["https://jiu-jitsu.es/"] + [f"https://jiu-jitsu.es/{c['slug']}/" for c in CIUDADES_TOP_5]
+    urls = (
+        ["https://jiu-jitsu.es/", "https://jiu-jitsu.es/en/"]
+        + [f"https://jiu-jitsu.es/{c['slug']}/" for c in CIUDADES_TOP_5]
+    )
     bloques = "\n".join(f"""  <url>
     <loc>{u}</loc>
     <lastmod>{hoy}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>{"1.0" if u == "https://jiu-jitsu.es/" else "0.8"}</priority>
+    <priority>{"1.0" if u == "https://jiu-jitsu.es/" else ("0.9" if u == "https://jiu-jitsu.es/en/" else "0.8")}</priority>
   </url>""" for u in urls)
 
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -530,8 +789,13 @@ def main():
             f.write(html_out)
         print(f"✅ Generado /{cfg['slug']}/index.html ({len(ac_ciudad)} academias, {len(to_ciudad)} torneos)")
 
+    os.makedirs("en", exist_ok=True)
+    with open(os.path.join("en", "index.html"), "w", encoding="utf-8") as f:
+        f.write(generar_html_en(academias, torneos))
+    print(f"✅ Generado /en/index.html ({len(academias)} academias, {total_torneos_vigentes} torneos)")
+
     actualizar_sitemap()
-    print(f"✅ sitemap.xml actualizado con las {len(CIUDADES_TOP_5)} ciudades.")
+    print(f"✅ sitemap.xml actualizado con /en/ y las {len(CIUDADES_TOP_5)} ciudades.")
 
 
 if __name__ == "__main__":
