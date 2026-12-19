@@ -1,7 +1,11 @@
+import html
 import json
 import os
-import html
+import re
+import unicodedata
 from datetime import date
+
+MESES_CORTOS = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 
 CIUDADES_TOP_5 = [
     {
@@ -13,7 +17,7 @@ CIUDADES_TOP_5 = [
         "lng": -3.7038,
         "zoom": 11,
         "match_provincias": ["madrid"],
-        "match_ciudades": ["madrid", "las-rozas-de-madrid", "alcobendas", "mostoles", "leganes", "arganda"]
+        "match_ciudades": ["madrid", "las rozas", "las-rozas-de-madrid", "alcobendas", "mostoles", "leganes", "arganda", "arganda del rey"]
     },
     {
         "slug": "barcelona",
@@ -24,7 +28,12 @@ CIUDADES_TOP_5 = [
         "lng": 2.1686,
         "zoom": 11,
         "match_provincias": ["barcelona"],
-        "match_ciudades": ["barcelona", "badalona", "sabadell", "terrassa", "castelldefels", "el-papiol"]
+        "match_ciudades": [
+            "barcelona", "badalona", "sabadell", "terrassa",
+            "castelldefels", "el papiol", "el-papiol",
+            "llinars del valles", "llinars-del-valles",
+            "hospitalet", "sant cugat", "mataro", "granollers"
+        ]
     },
     {
         "slug": "valencia",
@@ -35,7 +44,7 @@ CIUDADES_TOP_5 = [
         "lng": -0.3763,
         "zoom": 12,
         "match_provincias": ["valencia"],
-        "match_ciudades": ["valencia", "quart-de-poblet"]
+        "match_ciudades": ["valencia", "quart de poblet", "quart-de-poblet"]
     },
     {
         "slug": "sevilla",
@@ -56,7 +65,7 @@ CIUDADES_TOP_5 = [
         "lat": 36.7213,
         "lng": -4.4214,
         "zoom": 10,
-        "match_provincias": ["málaga", "malaga"],
+        "match_provincias": ["malaga"],
         "match_ciudades": ["malaga", "torremolinos", "marbella", "fuengirola", "antequera"]
     },
     {
@@ -79,7 +88,7 @@ CIUDADES_TOP_5 = [
         "lng": -2.9350,
         "zoom": 11,
         "match_provincias": ["vizcaya", "bizkaia"],
-        "match_ciudades": ["bilbao", "barakaldo", "getxo", "portugalete", "santurtzi"]
+        "match_ciudades": ["bilbao", "barakaldo", "getxo", "portugalete", "santurtzi", "leioa", "mungia", "zamudio"]
     },
     {
         "slug": "alicante",
@@ -90,7 +99,7 @@ CIUDADES_TOP_5 = [
         "lng": -0.4810,
         "zoom": 10,
         "match_provincias": ["alicante", "alacant"],
-        "match_ciudades": ["alicante", "elche", "benidorm", "san-vicente-del-raspeig", "torrevieja"]
+        "match_ciudades": ["alicante", "elche", "benidorm", "san vicente del raspeig", "san-vicente-del-raspeig", "torrevieja", "altea", "mutxamel"]
     },
     {
         "slug": "murcia",
@@ -101,7 +110,7 @@ CIUDADES_TOP_5 = [
         "lng": -1.1307,
         "zoom": 11,
         "match_provincias": ["murcia"],
-        "match_ciudades": ["murcia", "cartagena", "molina-de-segura", "alcantarilla"]
+        "match_ciudades": ["murcia", "cartagena", "molina de segura", "molina-de-segura", "alcantarilla", "archena", "villanueva del rio segura"]
     },
     {
         "slug": "mallorca",
@@ -111,8 +120,8 @@ CIUDADES_TOP_5 = [
         "lat": 39.5696,
         "lng": 2.6502,
         "zoom": 10,
-        "match_provincias": ["islas baleares", "illes balears", "baleares"],
-        "match_ciudades": ["palma", "palma-de-mallorca", "mallorca", "calvia", "inca", "manacor"]
+        "match_provincias": ["islas baleares - mallorca", "mallorca"],
+        "match_ciudades": ["palma de mallorca", "palma-de-mallorca", "mallorca", "calvia", "inca", "manacor", "marratxi", "llucmajor"]
     },
     {
         "slug": "granada",
@@ -138,39 +147,76 @@ CIUDADES_TOP_5 = [
     }
 ]
 
+
+def normalizar_texto(texto):
+    texto = str(texto or "").strip().lower()
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    texto = re.sub(r"[^a-z0-9\s-]", " ", texto)
+    return re.sub(r"\s+", " ", texto).strip()
+
+
+def contiene_termino(texto_norm, termino):
+    term_norm = normalizar_texto(termino).replace("-", " ")
+    if not term_norm:
+        return False
+    base = texto_norm.replace("-", " ")
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(term_norm)}(?![a-z0-9])", base))
+
+
+def formatear_fecha_iso(fecha_iso):
+    texto = str(fecha_iso or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", texto)
+    if not m:
+        return texto
+    anio, mes, dia = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if 1 <= mes <= 12:
+        return f"{dia:02d} {MESES_CORTOS[mes]} {anio}"
+    return texto
+
+
 def cargar_json(ruta):
     if not os.path.exists(ruta):
         return []
     with open(ruta, "r", encoding="utf-8") as f:
         return json.load(f)
 
+
 def filtrar_academias(academias, cfg):
+    provs_norm = {normalizar_texto(p) for p in cfg["match_provincias"]}
+    ciudades_slug_norm = {normalizar_texto(c) for c in cfg["match_ciudades"]}
+
     resultado = []
     for a in academias:
-        prov = str(a.get("provincia", "")).strip().lower()
-        c_slug = str(a.get("ciudad_slug", "")).strip().lower()
-        ciudad = str(a.get("ciudad", "")).strip().lower()
-        if (prov in cfg["match_provincias"] or
-            c_slug in cfg["match_ciudades"] or
-            any(m in ciudad for m in cfg["match_ciudades"])):
+        prov = normalizar_texto(a.get("provincia", ""))
+        c_slug = normalizar_texto(a.get("ciudad_slug", ""))
+        ciudad = normalizar_texto(a.get("ciudad", ""))
+        if (
+            prov in provs_norm
+            or c_slug in ciudades_slug_norm
+            or any(contiene_termino(ciudad, m) for m in cfg["match_ciudades"])
+        ):
             resultado.append(a)
     # Ordenar: destacadas primero, luego por rating
     resultado.sort(key=lambda x: (not x.get("destacada_premium", False), -(x.get("rating", {}).get("valor", 0))))
     return resultado
 
+
 def filtrar_torneos(torneos, cfg):
     hoy = date.today().isoformat()
+    terminos = cfg["match_ciudades"] + cfg["match_provincias"]
     resultado = []
     for t in torneos:
-        if t.get("fecha", "") < hoy:
+        if str(t.get("fecha", "")) < hoy:
             continue
-        texto = f"{t.get('ciudad', '')} {t.get('recinto', '')} {t.get('nombre', '')}".lower()
-        if any(m in texto for m in cfg["match_ciudades"] + cfg["match_provincias"]):
+        texto = normalizar_texto(f"{t.get('ciudad', '')} {t.get('recinto', '')} {t.get('nombre', '')}")
+        if any(contiene_termino(texto, m) for m in terminos):
             resultado.append(t)
     resultado.sort(key=lambda x: x.get("fecha", "9999-12-31"))
     return resultado
 
-def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
+
+def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad, total_torneos_vigentes=0):
     nombre = cfg["nombre"]
     slug = cfg["slug"]
     url_canonica = f"https://jiu-jitsu.es/{slug}/"
@@ -226,27 +272,44 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
 
     # Tarjetas de torneos locales
     if torneos_ciudad:
-        torneos_html = "".join(f"""
+        tarjetas_torneos = []
+        for t in torneos_ciudad:
+            ciudad_t = str(t.get("ciudad") or nombre).strip()
+            recinto_t = str(t.get("recinto") or "").strip()
+            if recinto_t and normalizar_texto(ciudad_t) not in normalizar_texto(recinto_t):
+                ubicacion_t = f"{ciudad_t} · {recinto_t}"
+            else:
+                ubicacion_t = recinto_t or ciudad_t
+            fecha_legible = formatear_fecha_iso(t.get("fecha", ""))
+            tarjetas_torneos.append(f"""
         <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">{html.escape(t.get("circuito", "BJJ"))}</span>
-              <span class="text-xs text-slate-300">📅 {html.escape(t.get("fecha", ""))}</span>
+              <span class="text-xs text-slate-300">📅 {html.escape(fecha_legible)}</span>
             </div>
             <h3 class="text-base font-bold text-white mb-1">{html.escape(t.get("nombre", ""))}</h3>
-            <p class="text-xs text-slate-400 mb-3">📍 {html.escape(t.get("recinto", nombre))}</p>
+            <p class="text-xs text-slate-400 mb-3">📍 {html.escape(ubicacion_t)}</p>
           </div>
           <a href="{html.escape(t.get("enlace", "https://jiu-jitsu.es/#torneos"))}" target="_blank" rel="noopener" class="text-xs font-bold text-amber-400 hover:text-amber-300">Calendario Oficial ↗</a>
         </div>
-        """ for t in torneos_ciudad)
+        """)
+        torneos_html = "".join(tarjetas_torneos)
     else:
-        torneos_html = f'<p class="text-sm text-slate-400 col-span-full">No hay torneos confirmados próximamente en {nombre}. <a href="/#torneos" class="text-amber-400 underline">Ver los 29 torneos en toda España →</a></p>'
+        cta_torneos = (
+            f"Ver los {total_torneos_vigentes} torneos en toda España →"
+            if total_torneos_vigentes > 0
+            else "Ver todos los torneos en España →"
+        )
+        torneos_html = f'<p class="text-sm text-slate-400 col-span-full">No hay torneos confirmados próximamente en {nombre}. <a href="/#torneos" class="text-amber-400 underline">{cta_torneos}</a></p>'
 
     # Enlaces a las otras ciudades
     otras_ciudades = "".join(
         f'<a href="/{c["slug"]}/" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-xs font-semibold text-slate-300 hover:text-amber-400 transition">BJJ en {c["nombre"]}</a>'
         for c in CIUDADES_TOP_5 if c["slug"] != slug
     )
+
+    texto_conteo = "1 academia verificada" if len(academias_ciudad) == 1 else f"{len(academias_ciudad)} academias verificadas"
 
     schema_json = json.dumps({
         "@context": "https://schema.org",
@@ -297,7 +360,7 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
       <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold text-slate-300">
         <a href="/" class="hover:text-amber-400 transition">Directorio España</a>
         <a href="/#torneos" class="hover:text-amber-400 transition">Torneos</a>
-        <a href="/#calculadora" class="hover:text-amber-400 transition">Pesos IBJJF</a>
+        <a href="/#guias" class="hover:text-amber-400 transition">Pesos IBJJF</a>
       </nav>
     </div>
   </header>
@@ -311,7 +374,7 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
       Academias de Jiu-Jitsu Brasileño (BJJ) en <span class="text-amber-400">{nombre}</span>
     </h1>
     <p class="text-slate-400 text-sm sm:text-base max-w-3xl mb-8">
-      Encuentra dónde entrenar Gi, No-Gi y Grappling en {nombre} y su área metropolitana. Actualmente listamos <strong class="text-white">{len(academias_ciudad)} academias verificadas</strong> con ubicación exacta y contacto directo.
+      Encuentra dónde entrenar Gi, No-Gi y Grappling en {nombre} y su área metropolitana. Actualmente listamos <strong class="text-white">{texto_conteo}</strong> con ubicación exacta y contacto directo.
     </p>
 
     <section class="mb-10">
@@ -368,6 +431,7 @@ def generar_html_ciudad(cfg, academias_ciudad, torneos_ciudad):
 </html>
 """
 
+
 def actualizar_sitemap():
     hoy = date.today().isoformat()
     urls = ["https://jiu-jitsu.es/"] + [f"https://jiu-jitsu.es/{c['slug']}/" for c in CIUDADES_TOP_5]
@@ -386,21 +450,25 @@ def actualizar_sitemap():
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write(xml)
 
+
 def main():
     academias = cargar_json("academias.json")
     torneos = cargar_json("torneos.json")
+    hoy = date.today().isoformat()
+    total_torneos_vigentes = sum(1 for t in torneos if str(t.get("fecha", "")) >= hoy)
 
     for cfg in CIUDADES_TOP_5:
         os.makedirs(cfg["slug"], exist_ok=True)
         ac_ciudad = filtrar_academias(academias, cfg)
         to_ciudad = filtrar_torneos(torneos, cfg)
-        html_out = generar_html_ciudad(cfg, ac_ciudad, to_ciudad)
+        html_out = generar_html_ciudad(cfg, ac_ciudad, to_ciudad, total_torneos_vigentes=total_torneos_vigentes)
         with open(os.path.join(cfg["slug"], "index.html"), "w", encoding="utf-8") as f:
             f.write(html_out)
         print(f"✅ Generado /{cfg['slug']}/index.html ({len(ac_ciudad)} academias, {len(to_ciudad)} torneos)")
 
     actualizar_sitemap()
     print(f"✅ sitemap.xml actualizado con las {len(CIUDADES_TOP_5)} ciudades.")
+
 
 if __name__ == "__main__":
     main()
