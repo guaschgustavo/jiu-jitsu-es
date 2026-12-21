@@ -1,32 +1,5 @@
 [
   {
-    "id": "sc-ibiza-bjj-cup-2026",
-    "nombre": "Ibiza BJJ Cup Gi & No-Gi 2026 (Spain BJJ Tour)",
-    "fecha": "2026-12-19",
-    "ciudad": "Santa Eulària des Riu (Ibiza)",
-    "recinto": "Polideportivo Municipal Santa Eulària, Ibiza (FIJJD)",
-    "circuito": "AEBJJ / FIJJD",
-    "modalidades": [
-      "Gi",
-      "No-Gi",
-      "Kids"
-    ],
-    "enlace": "https://spainbjjtour.smoothcomp.com/es/event/34443"
-  },
-  {
-    "id": "sc-gsls-albacete-open-2026",
-    "nombre": "GSLS Albacete International Open",
-    "fecha": "2026-12-19",
-    "ciudad": "Albacete",
-    "recinto": "Pabellón Universitario de Albacete",
-    "circuito": "Smoothcomp",
-    "modalidades": [
-      "Gi",
-      "No-Gi"
-    ],
-    "enlace": "https://gsl-spain.smoothcomp.com/es/event/33821"
-  },
-  {
     "id": "sc-auto-34104",
     "nombre": "Dojjo Open Altea",
     "fecha": "2027-01-09",
@@ -163,7 +136,7 @@
   {
     "id": "sc-auto-36550",
     "nombre": "Kimura Cup Salou 2027",
-    "fecha": "2027-02-27",
+    "fecha": "2027-02-28",
     "ciudad": "Salou - Tarragona",
     "recinto": "Sede en Smoothcomp Oficial",
     "circuito": "Smoothcomp",
