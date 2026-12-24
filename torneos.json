@@ -186,6 +186,32 @@
     "enlace": "https://ibjjf.com/events/championships"
   },
   {
+    "id": "sc-auto-36883",
+    "nombre": "Bcn Challenge Spring 2027",
+    "fecha": "2027-03-27",
+    "ciudad": "El Papiol, Barcelona",
+    "recinto": "Sede en Smoothcomp Oficial",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/36883"
+  },
+  {
+    "id": "sc-auto-37414",
+    "nombre": "All Stars BJJ España",
+    "fecha": "2027-03-28",
+    "ciudad": "Madrid",
+    "recinto": "Sede en Smoothcomp Oficial",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37414"
+  },
+  {
     "id": "sc-auto-36501",
     "nombre": "Open Archena BJJ",
     "fecha": "2027-04-03",
@@ -264,6 +290,19 @@
     "enlace": "https://kimuracup.smoothcomp.com/es/event/36595"
   },
   {
+    "id": "sc-auto-37415",
+    "nombre": "All Stars BJJ Barcelona",
+    "fecha": "2027-05-08",
+    "ciudad": "Barcelona",
+    "recinto": "Sede en Smoothcomp Oficial",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37415"
+  },
+  {
     "id": "torneo-barcelona-open-ibjjf-2027",
     "nombre": "Barcelona International Open IBJJF Championship",
     "fecha": "2027-05-15",
@@ -288,5 +327,18 @@
       "No-Gi"
     ],
     "enlace": "https://grapplingindustries.smoothcomp.com/es/event/34939"
+  },
+  {
+    "id": "sc-auto-37417",
+    "nombre": "All Stars BJJ Barça",
+    "fecha": "2027-10-23",
+    "ciudad": "Barcelona",
+    "recinto": "Sede en Smoothcomp Oficial",
+    "circuito": "Smoothcomp",
+    "modalidades": [
+      "Gi",
+      "No-Gi"
+    ],
+    "enlace": "https://smoothcomp.com/es/event/37417"
   }
 ]
